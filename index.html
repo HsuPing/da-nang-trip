@@ -2,178 +2,620 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>峴港之旅 Da Nang Trip｜2026/12/30 – 2027/1/3</title>
+<meta name="description" content="峴港 5 天 4 夜行程：航班、住宿、每日行程、美食與費用。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1C29" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3D5E'/%3E%3Cpath d='M4 22c3 0 4-11 9-11s5 11 9 11 4-7 6-7' fill='none' stroke='%23FFA64D' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;max-width:760px;margin:0 auto;padding:24px 18px 48px;color:#222;line-height:1.7;background:#fffaf2}
-  h1{font-size:28px;margin:0 0 4px}
-  .sub{color:#666;margin:0 0 24px}
-  h2{font-size:20px;margin-top:32px;border-bottom:2px solid #f5a623;padding-bottom:6px}
-  .card{background:#fff;border:1px solid #eee;border-radius:12px;padding:16px 18px;margin:12px 0}
-  .tag{display:inline-block;background:#fff3d6;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:6px}
+  /* 配色取自龍橋夜景：深海藍的夜空與江面、暖橘的龍身，底色是米白沙灘 */
+  :root{
+    --bg:#FAF8F2; --surface:#FFFFFF; --text:#14293A; --muted:#54646F;
+    --accent:#B0440A; --border:#E4E0D5;
+    --sea:#0F3D5E; --sea-soft:#E6EEF3; --on-sea:#FFFFFF; --on-sea-muted:#BFD3E0; --glow:#FFA64D;
+    --btn:#0F3D5E; --btn-text:#FFFFFF;
+    --shadow:0 1px 2px rgba(15,61,94,.05), 0 6px 18px rgba(15,61,94,.06);
+    --radius:16px; --nav-h:52px;
+    --font:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    --num:"DIN Alternate","Bahnschrift","Roboto Condensed","sans-serif-condensed",var(--font);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0B1C29; --surface:#122B3C; --text:#EAF1F5; --muted:#A3B7C4;
+      --accent:#FFAE5E; --border:#26455A;
+      --sea:#14405F; --sea-soft:#1D3E54; --on-sea-muted:#C3D6E2;
+      --btn:#FFAE5E; --btn-text:#0B1C29;
+      --shadow:none;
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font)}
+  main,header,footer{max-width:760px;margin:0 auto;padding:0 16px}
+  h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0;padding:0}
+  ol,ul{list-style:none}
+  h1{font-size:28px;line-height:1.25;font-weight:800}
+  h2{font-size:20px;line-height:1.4;font-weight:800;margin:40px 0 12px}
+  h3{font-size:17px;line-height:1.45;font-weight:700}
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--glow);outline-offset:2px;border-radius:6px}
+  section[id],.day{scroll-margin-top:calc(var(--nav-h) + 12px)}
+  section[id]>h2:first-child{margin-top:0}
+  section{margin-top:40px}
+
+  /* 快速導覽 */
+  .nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border)}
+  .nav ul{display:flex;max-width:760px;margin:0 auto;padding:0 8px;overflow-x:auto;scrollbar-width:none}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav li{flex:1 0 auto}
+  .nav a{display:flex;align-items:center;justify-content:center;min-width:60px;height:var(--nav-h);padding:0 12px;
+    color:var(--muted);text-decoration:none;font-weight:600;box-shadow:inset 0 0 0 transparent}
+  .nav a:active{background:var(--sea-soft)}
+  .nav a[aria-current]{color:var(--text);box-shadow:inset 0 -3px 0 var(--accent)}
+
+  /* 標題 */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px}
+  .sub{color:var(--muted);margin-top:2px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:999px;
+    background:var(--btn);color:var(--btn-text);font:700 16px/1 var(--font);text-decoration:none;cursor:pointer;flex:none;
+    transition:transform .12s}
+  .btn:active{transform:scale(.96);opacity:.85}
+
+  /* 關鍵資訊卡 */
+  .key{margin-top:14px;padding:16px 18px;border-radius:var(--radius);background:var(--sea);color:var(--on-sea);box-shadow:var(--shadow)}
+  .leg+.leg,.key-stay{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18)}
+  .leg-head{display:flex;justify-content:space-between;gap:12px;line-height:1.4}
+  .leg-head span{color:var(--on-sea-muted)}
+  .route{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;align-items:center;gap:14px;margin-top:4px}
+  .route b{display:block;font:700 36px/1.1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .route small{font-size:14px;line-height:1.4;color:var(--on-sea-muted)}
+  .route>:last-child{text-align:right}
+  .dragon{width:100%;max-width:190px;height:44px;justify-self:center}
+  .key-stay a{color:var(--glow)}
+  .key-stay dl{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:4px}
+  .key-stay dl div{display:flex;gap:8px}
+  .key-stay dt{color:var(--on-sea-muted)}
+  .key-stay dd{font-weight:700}
+
+  /* 卡片 */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .card+.card{margin-top:16px}
+  .pill{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--sea-soft);font-weight:700;font-size:15px;line-height:1.5;white-space:nowrap}
+  .muted{color:var(--muted)}
+  .aside{margin-top:14px;color:var(--muted)}
+
+  /* 店家連結：行內撐高點擊區，不影響行高 */
+  .place{padding-block:14px;font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px;-webkit-tap-highlight-color:transparent}
+  .place::before{content:"📍";display:inline-block;margin-right:3px;font-size:.9em}
+  @supports (content:"x" / "y"){.place::before{content:"📍" / ""}}
+  .tl .place{display:inline-block;margin-block:-14px;word-break:keep-all} /* 地名整個換行，不從中間斷開 */
+  .place:active{opacity:.6}
+
+  /* 每日行程 */
+  .day-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .day h3{margin-top:8px;font-size:18px}
+  .badge{display:none;padding:3px 12px;border-radius:999px;background:var(--accent);color:var(--surface);font-weight:700;font-size:15px;line-height:1.5}
+  .is-today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+  .is-today .badge{display:inline-block}
+
+  /* 時間軸：實心圓點＝確定時間，空心＝彈性時段 */
+  .tl{margin-top:10px}
+  .tl li{position:relative;text-wrap:pretty;display:grid;grid-template-columns:62px 1fr;column-gap:30px;padding:8px 0}
+  .tl li::before{content:"";position:absolute;left:76px;top:0;bottom:0;width:2px;background:var(--border)}
+  .tl li:first-child::before{top:20px}
+  .tl li:last-child::before{bottom:auto;height:20px}
+  .tl li:only-child::before{display:none}
+  .tl li::after{content:"";position:absolute;left:71px;top:15px;width:12px;height:12px;border-radius:50%;
+    border:2px solid var(--sea);background:var(--surface)}
+  .tl .at::after{background:var(--sea)}
+  .tl b{font-weight:600;color:var(--muted)}
+  .tl .at b{font:700 20px/1.32 var(--num);font-variant-numeric:tabular-nums;color:var(--text)}
+  .tl .at b small{font:600 14px/1 var(--font)}
+  @media (prefers-color-scheme:dark){.tl li::after{border-color:#7FB2D3}.tl .at::after{background:#7FB2D3}}
+
+  /* 照片 */
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .photos.one{grid-template-columns:1fr}
+  .photos img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);background:var(--sea-soft)}
+  .photos figcaption{text-wrap:balance;margin-top:6px;font-size:14px;line-height:1.45;text-align:center;color:var(--muted)}
+  .js .photos img{opacity:0;transition:opacity .5s}
+  .js .photos img.seen{opacity:1}
+
+  /* 天氣、美食、待辦共用的列 */
+  .rows>li{padding:14px 0;border-top:1px solid var(--border)}
+  .rows>li:first-child{padding-top:0;border-top:0}
+  .rows>li:last-child{padding-bottom:0}
+  .row-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .wx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 12px}
+  .wx b{font:700 19px/1.4 var(--num);font-variant-numeric:tabular-nums}
+  .wx p{grid-column:1/-1}
+  .shop{margin-top:8px}
+  .shop+.shop{margin-top:20px}
+
+  /* 資料表 */
   table{width:100%;border-collapse:collapse}
-  td{padding:6px 4px;border-bottom:1px solid #f0e6d2;vertical-align:top}
-  td:first-child{color:#666;white-space:nowrap;width:96px}
-  .big{font-size:20px;font-weight:700}
-  .note{font-size:13px;color:#777}
-  a{color:#b97d10}
-  .photo{margin:14px 0 4px}
-  .photo img{width:100%;border-radius:12px;display:block}
-  .photo figcaption{font-size:13px;color:#777;text-align:center;margin-top:6px}
-  .grid{display:flex;gap:12px}
-  .grid figure{flex:1;margin:0;min-width:0}
-  .btn{display:inline-block;background:#f5a623;color:#fff !important;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:700}
-  ul{padding-left:20px}
-  li{margin:6px 0}
-  footer{margin-top:36px;font-size:13px;color:#888}
+  th,td{padding:10px 0;border-top:1px solid var(--border);text-align:left;vertical-align:top;font-weight:400}
+  tr:first-child>*{border-top:0;padding-top:0}
+  tr:last-child>*{padding-bottom:0}
+  tbody th{color:var(--muted);white-space:nowrap;padding-right:16px;width:1%}
+  .money td,.money thead th{text-align:right;font-variant-numeric:tabular-nums}
+  .money td{padding-left:14px;white-space:nowrap}
+  .money thead th{color:var(--muted)}
+  .money thead th:first-child{text-align:left}
+  .money tbody th{color:var(--text);white-space:normal;width:auto}
+  .money tfoot>tr>*{padding-top:12px;font-weight:700;border-top:2px solid var(--sea-soft)}
+  .money thead tr>*{padding-bottom:8px}
+  .money tbody tr:first-child>*{border-top:1px solid var(--border);padding-top:10px}
+  .money tbody tr:last-child>*{padding-bottom:12px}
+  .due{padding:16px;border-radius:12px;background:var(--sea-soft);margin-bottom:18px}
+  .due strong{display:block;font:700 32px/1.25 var(--num);font-variant-numeric:tabular-nums}
+  .rate{font:700 28px/1.3 var(--num)}
+  .fx-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0}
+  .fx-form input{width:120px;min-height:44px;padding:0 12px;border:1px solid var(--muted);border-radius:10px;background:var(--bg);color:var(--text);font:600 17px/1 var(--font)}
+
+  /* 待辦 */
+  .todo label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 0;cursor:pointer}
+  .todo li+li{border-top:1px solid var(--border)}
+  .todo input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--btn)}
+  .todo input:checked+span{color:var(--muted);text-decoration:line-through}
+  .todo+.btn{margin-top:14px}
+
+  footer{margin-top:40px;padding-bottom:48px;font-size:14px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);padding:12px 20px;border-radius:999px;background:var(--text);color:var(--bg);
+    font-weight:600;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  @media (max-width:359px){.route b{font-size:30px}.route{gap:8px}}
+  @media (min-width:640px){
+    main,header,footer{padding-left:20px;padding-right:20px}
+    .key,.card{padding:22px 24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important}
+  }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<h1>🌊 峴港之旅 Da Nang</h1>
-<p class="sub">2026 年 12 月 30 日（三）— 2027 年 1 月 3 日（日）・5 天 4 夜・4 人同行</p>
-<p><span class="tag">✈️ 華航去程</span><span class="tag">✈️ 星宇回程</span><span class="tag">🏠 海景公寓</span></p>
-<figure class="photo"><img src="images/dragon-bridge.jpg" alt="峴港龍橋夜景"><figcaption>龍橋夜景 — 跨年夜來看噴火秀</figcaption></figure>
 
-<h2>✈️ 機票</h2>
-<div class="card">
-<table>
-<tr><td>去程</td><td><strong>12/30（三）華航 CI787</strong><br>台北桃園 TPE 第一航廈 07:20 → 峴港 DAD 第二航廈 09:15<br>A321neo・經濟艙・約 2 小時 55 分（以上為當地時間）</td></tr>
-<tr><td>回程</td><td><strong>1/3（日）星宇 JX704</strong><br>峴港 DAD 第二航廈 18:25 → 台北桃園 TPE 第二航廈 22:10<br>A321neo・經濟艙・約 2 小時 45 分（以上為當地時間）</td></tr>
-<tr><td>同行</td><td>4 位成人</td></tr>
-</table>
-</div>
+<nav class="nav" aria-label="快速導覽">
+  <ul>
+    <li><a href="#days">行程</a></li>
+    <li><a href="#food">美食</a></li>
+    <li><a href="#stay">住宿</a></li>
+    <li><a href="#flights">機票</a></li>
+    <li><a href="#cost">費用</a></li>
+  </ul>
+</nav>
 
-<h2>🏠 住宿</h2>
-<div class="card">
-<table>
-<tr><td>飯店</td><td><strong>Da Nang Daisy Apartment</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Da%20Nang%20Daisy%20Apartment%2C%2051%20Tr%E1%BA%A7n%20B%E1%BA%A1ch%20%C4%90%E1%BA%B1ng%2C%20Da%20Nang" target="_blank">📍 51 Trần Bạch Đằng, Phước Mỹ, Ngu Hanh Son, Da Nang</a></td></tr>
-<tr><td>入住</td><td>12/30（三）14:00–22:00</td></tr>
-<tr><td>退房</td><td>1/3（日）12:00 前</td></tr>
-<tr><td>房型</td><td>海景兩臥室公寓・1 間・2 張大床・65㎡・4 位成人・不含餐點</td></tr>
-</table>
-</div>
+<header>
+  <div class="top">
+    <h1>峴港之旅 Da Nang</h1>
+    <button class="btn" id="share" type="button">分享</button>
+  </div>
+  <p class="sub">2026/12/30（三）– 2027/1/3（日），4 人同行</p>
 
-<h2>🗓️ 行程表</h2>
-<div class="card">
-<table>
-<tr><td>12/30（三）<br>抵達日</td><td><strong>峴港市區慢慢逛</strong><br>09:15 落地，先去住宿放行李（14:00 入住）。午餐<a href="https://www.google.com/maps/place/Mi+Quang+Ba+Vi/@16.0485586,108.2404328,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219cecd0fbb27:0x5482887028d6712d!8m2!3d16.0485586!4d108.2404328!16s%2Fg%2F1vd3s85t" target="_blank">廣南麵 Mì Quảng Bà Vị</a>，下午<a href="https://www.google.com/maps/place/C%C3%A0+Ph%C3%AA+Mu%E1%BB%91i+Hu%E1%BA%BF+3+-+NCF+Tr%E1%BA%A7n+Ph%C3%BA/@16.0627037,108.223172,17z/data=!3m1!4b1!4m6!3m5!1s0x314219b9f95093ff:0x9c227b38dfe8cb20!8m2!3d16.0627037!4d108.223172!16s%2Fg%2F11t608llp3" target="_blank">鹽咖啡</a>＋漢市場，晚餐<a href="https://www.google.com/maps/place/B%C3%A1nh+X%C3%A8o+B%C3%A0+D%C6%B0%E1%BB%A1ng/@16.0588823,108.2135911,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219ca278828ad:0xe50ace1cbe8f6f9f!8m2!3d16.0588772!4d108.216166!16s%2Fg%2F11csqxxgqn" target="_blank">越南煎餅</a>＋<a href="https://www.google.com/maps/place/B%C3%81NH+TR%C3%81NG+TH%E1%BB%8AT+HEO+%C4%90%E1%BA%A0I+L%E1%BB%98C+-+QU%C3%81N+N%C3%80NG+TH%C6%A0+3+-+103+Tr%C6%B0ng+N%E1%BB%AF+V%C6%B0%C6%A1ng/@16.0577873,108.220816,17z/data=!3m1!4b1!4m6!3m5!1s0x31421900439c58d9:0xd403142dc8b1439c!8m2!3d16.0577873!4d108.220816!16s%2Fg%2F11vm8vlrp8" target="_blank">米紙豬肉捲</a>吃好吃滿（第一天先不吃海鮮）。晚上到白藤步行街逛新年市集（美食攤位 17:00–22:30）。睿睿跟宏明晚上去按摩：<a href="https://www.google.com/maps/place/%EB%B9%A8%EA%B0%84%EA%B7%B8%EB%84%A4+%EB%8B%A4%EB%82%AD/@16.0677263,108.2444251,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3142190067be5553:0x90bb9a6b8fb3f986!8m2!3d16.0677263!4d108.2444251!16s%2Fg%2F11ldsn1wcg" target="_blank">빨간그네 다낭</a>（45 Hà Bổng，14:00–00:00）。<figure class="photo"><img src="images/my-khe.jpg" alt="美溪沙灘"><figcaption>美溪沙灘，離住宿走路就到</figcaption></figure></td></tr>
-<tr><td>12/31（四）<br>巴拿山＋跨年</td><td><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Sun%20World%20Ba%20Na%20Hills%2C%20Da%20Nang" target="_blank">巴拿山</a>黃金橋，晚上白藤街跨年</strong><br>09:30 起床吃早餐，10:30 出發（Grab 7 人座約 45 分鐘）。11:30 纜車上山先去黃金橋，12:30 法國村逛逛＋午餐，14:00 Fantasy Park＋Alpine Coaster 山坡滑車，16:00 下山（再晚容易起霧），17:00 回住宿休息吃晚餐。門票已買好，QR code 直接入場，山上較涼帶薄外套。<figure class="photo"><img src="images/golden-bridge.jpg" alt="巴拿山黃金橋"><figcaption>巴拿山黃金橋，巨手托著金色步道</figcaption></figure><div class="grid"><figure class="photo"><img src="images/french-village.jpg" alt="巴拿山法國村"><figcaption>法國村</figcaption></figure><figure class="photo"><img src="images/alpine-coaster.jpg" alt="巴拿山 Alpine Coaster 山坡滑車"><figcaption>Alpine Coaster 山坡滑車</figcaption></figure></div>晚上 21:00 到<a href="https://www.google.com/maps/search/?api=1&amp;query=Bach%20Dang%20Walking%20Street%2C%20Da%20Nang" target="_blank">白藤街</a>漢江邊跨年：19:00–22:00 主舞台表演，23:00 花船遊行＋倒數，午夜約 3–5 分鐘煙火，<a href="https://www.google.com/maps/search/?api=1&amp;query=Dragon%20Bridge%2C%20Da%20Nang" target="_blank">龍橋</a>同時噴火噴水。道路約 19:00 封閉，建議 21:00 前到河邊卡位。</td></tr>
-<tr><td>1/1（五）<br>自由活動</td><td><strong>睡到自然醒，峴港市區慢慢逛</strong><br>跨年後休息日：美溪沙灘、漢市場、咖啡廳，或去夜店區晃晃。晚上 21:00 可看龍橋噴火秀。這幾天預報容易下雨，防水外套和傘帶著。</td></tr>
-<tr><td>1/2（六）<br>會安</td><td><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoi%20An%20Ancient%20Town%2C%20Hoi%20An" target="_blank">會安古城</a>下午四點到，待到晚上</strong><br>15:00 出發，車程約 40–55 分鐘，16:00 到。先趁天亮逛古城、日本橋，黃昏燈籠亮起後坐懷河小船，18:30 吃晚餐（高樓麵、白玫瑰），21:00 前回程。古城門票 120,000 VND。去程就把回程車訂好，22:00 後會安很難叫車。<figure class="photo"><img src="images/hoi-an.jpg" alt="會安燈籠街"><figcaption>會安燈籠街，入夜後整條街都亮起來</figcaption></figure></td></tr>
-<tr><td>1/3（日）<br>回程</td><td><strong>早上自由活動，12:00 前退房</strong><br>18:25 星宇 JX704 回台北。</td></tr>
-</table>
-<p class="note">巴拿山已改到 12/31（天氣最好的一天），門票買好。會安燈籠和放水燈每天晚上都有；跨年夜和週末人潮多，熱門景點和用車建議提早安排。</p>
-</div>
+  <!-- 航線畫成峴港龍橋的龍身，龍頭朝目的地 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="dragon" viewBox="0 0 150 44">
+      <path d="M2 32H148" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+      <path d="M33 32V21M40 32V18M47 32V21M79 32V14M87 32V11M95 32V14" stroke="#FFA64D" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M5 23C6 31 11 37 18 37C28 37 26 17 40 17C54 17 52 37 62 37C72 37 70 10 87 10C104 10 101 37 111 37C119 37 117 24 125 20" fill="none" stroke="#FFA64D" stroke-width="4" stroke-linecap="round"/>
+      <path d="M121 22L114 15L121 15L116 7L124 10L122 1L130 7L133 2L136 8L144 9L149 14L147 17L136 17L144 21L139 25L131 24L127 28Z" fill="#FFA64D"/>
+      <circle cx="134.5" cy="12.3" r="1.5" fill="#0F3D5E"/>
+    </symbol>
+  </svg>
 
-<h2>🍜 必吃美食</h2>
-<div class="card">
-<div class="grid">
-<figure class="photo"><img src="images/mi-quang.jpg" alt="廣南麵"><figcaption>廣南麵 Mì Quảng</figcaption></figure>
-<figure class="photo"><img src="images/banh-xeo.webp" alt="越南煎餅"><figcaption>越南煎餅 Bánh Xèo</figcaption></figure>
-</div>
-<table>
-<tr><td>廣南麵</td><td><strong>Mì Quảng Bà Vị</strong><br><a href="https://www.google.com/maps/place/Mi+Quang+Ba+Vi/@16.0485586,108.2404328,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219cecd0fbb27:0x5482887028d6712d!8m2!3d16.0485586!4d108.2404328!16s%2Fg%2F1vd3s85t" target="_blank">📍 49 An Thượng 18</a>，離住宿近・12/30 午餐</td></tr>
-<tr><td>魚板米線</td><td><strong>Bún chả cá Bà Hờn</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=B%C3%BAn%20ch%E1%BA%A3%20c%C3%A1%20B%C3%A0%20H%E1%BB%9Dn%2C%20113%20Nguy%E1%BB%85n%20Ch%C3%AD%20Thanh%2C%20Da%20Nang" target="_blank">📍 113/3 Nguyễn Chí Thanh</a>，海洲區・適合當早餐</td></tr>
-<tr><td>越南煎餅</td><td><strong>Bánh Xèo Bà Dưỡng</strong><br><a href="https://www.google.com/maps/place/B%C3%A1nh+X%C3%A8o+B%C3%A0+D%C6%B0%E1%BB%A1ng/@16.0588823,108.2135911,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219ca278828ad:0xe50ace1cbe8f6f9f!8m2!3d16.0588772!4d108.216166!16s%2Fg%2F11csqxxgqn" target="_blank">📍 280/23 Hoàng Diệu</a>，巷子裡的老店，開業 30 年以上・09:30–21:30・12/30 晚餐</td></tr>
-<tr><td>米紙豬肉捲</td><td><strong>Bánh Tráng Thịt Heo Đại Lộc</strong><br><a href="https://www.google.com/maps/place/B%C3%81NH+TR%C3%81NG+TH%E1%BB%8AT+HEO+%C4%90%E1%BA%A0I+L%E1%BB%98C+-+QU%C3%81N+N%C3%80NG+TH%C6%A0+3+-+103+Tr%C6%B0ng+N%E1%BB%AF+V%C6%B0%C6%A1ng/@16.0577873,108.220816,17z/data=!3m1!4b1!4m6!3m5!1s0x31421900439c58d9:0xd403142dc8b1439c!8m2!3d16.0577873!4d108.220816!16s%2Fg%2F11vm8vlrp8" target="_blank">📍 103 Trưng Nữ Vương</a>，海洲區・營業到 21:00・4.7 星（原 Quán Trần 已歇業）・12/30 晚餐</td></tr>
-<tr><td>海鮮</td><td><strong>Hải Sản Bé Mặn</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=H%E1%BA%A3i%20S%E1%BA%A3n%20B%C3%A9%20M%E1%BA%B7n%2C%20V%C3%B5%20Nguy%C3%AAn%20Gi%C3%A1p%2C%20Da%20Nang" target="_blank">📍 Lô 8 Võ Nguyên Giáp</a>，美溪海灘邊・09:00–24:00・米其林必比登推薦，招牌薑蔥蒸魷魚；離住宿最近<br><strong>Hải Sản Năm Đảnh</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=H%E1%BA%A3i%20S%E1%BA%A3n%20N%C4%83m%20%C4%90%E1%BA%A3nh%2C%20Tr%E1%BA%A7n%20Quang%20Kh%E1%BA%A3i%2C%20Da%20Nang" target="_blank">📍 139/59/38 Trần Quang Khải</a>，山茶區・10:00–22:00・在地人愛的平價選擇，一人約 60,000–100,000 VND</td></tr>
-<tr><td>鹽咖啡</td><td><strong>Cà Phê Muối Huế 3</strong><br><a href="https://www.google.com/maps/place/C%C3%A0+Ph%C3%AA+Mu%E1%BB%91i+Hu%E1%BA%BF+3+-+NCF+Tr%E1%BA%A7n+Ph%C3%BA/@16.0627037,108.223172,17z/data=!3m1!4b1!4m6!3m5!1s0x314219b9f95093ff:0x9c227b38dfe8cb20!8m2!3d16.0627037!4d108.223172!16s%2Fg%2F11t608llp3" target="_blank">📍 254 Trần Phú</a>，海洲區・06:30–22:00・峴港鹽咖啡的指標店・12/30 下午</td></tr>
-</table>
-<p class="note">點地址直接開 Google Maps 店家頁面。12/30 安排：午餐廣南麵、下午鹽咖啡、晚餐越南煎餅＋米紙豬肉捲，第一天先不吃海鮮怕吃壞肚子，海鮮排後面幾天。海鮮記得先挑活海鮮、確認秤重計價。1/2 去會安可順路吃 Madam Khanh、 Bánh Mì Phượng 兩間名店法國麵包。</p>
-</div>
+  <div class="key" role="group" aria-label="航班與住宿">
+    <div class="leg">
+      <p class="leg-head"><strong>去程 12/30（三）</strong><span>華航 CI787</span></p>
+      <div class="route">
+        <div><b>07:20</b><small>桃園 第一航廈</small></div>
+        <svg class="dragon" role="img" aria-label="飛往"><use href="#dragon"/></svg>
+        <div><b>09:15</b><small>峴港 第二航廈</small></div>
+      </div>
+    </div>
+    <div class="leg">
+      <p class="leg-head"><strong>回程 1/3（日）</strong><span>星宇 JX704</span></p>
+      <div class="route">
+        <div><b>18:25</b><small>峴港 第二航廈</small></div>
+        <svg class="dragon" role="img" aria-label="飛往"><use href="#dragon"/></svg>
+        <div><b>22:10</b><small>桃園 第二航廈</small></div>
+      </div>
+    </div>
+    <div class="key-stay">
+      <p><strong>Da Nang Daisy Apartment</strong><br>
+      <a class="place" href="https://www.google.com/maps/place/Da+Nang+Daisy+Apartment/@16.0533439,108.2468393,17z/data=!3m1!4b1!4m6!3m5!1s0x314217173029f9cd:0x53d7d3066b109e92!8m2!3d16.0533439!4d108.2468393!16s%2Fg%2F11hbv6pjdt" target="_blank" rel="noopener">51 Trần Bạch Đằng, Phước Mỹ, Ngu Hanh Son, Da Nang</a></p>
+      <dl>
+        <div><dt>入住</dt><dd>12/30 14:00–22:00</dd></div>
+        <div><dt>退房</dt><dd>1/3 12:00 前</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
 
-<h2>🧳 行李（每人）</h2>
-<div class="card">
-<table>
-<tr><td>去程 CI787</td><td>托運 1 件 23 公斤＋手提 1 件 7 公斤（另可帶 1 件個人物品）</td></tr>
-<tr><td>回程 JX704</td><td>托運 2 件、各 23 公斤＋手提 1 件 7 公斤（另可帶 1 件個人物品）</td></tr>
-<tr><td>尺寸</td><td>托運三邊總和 158 公分內；手提 56 × 36 × 23 公分內</td></tr>
-</table>
-<p class="note">去程只有一件托運，回程有兩件，買伴手禮回來比較有空間。</p>
-</div>
+<main>
 
-<h2>💰 費用（4 人均分）</h2>
-<div class="card">
-<table>
-<tr><td>機票</td><td>總計 TWD 69,988・每人 TWD 17,497</td></tr>
-<tr><td>飯店</td><td>總計 TWD 8,406・每人 TWD 2,101.5・每人每晚約 TWD 525.4</td></tr>
-<tr><td>巴拿山門票</td><td>總計 TWD 4,524・每人 TWD 1,131</td></tr>
-<tr><td>簽證</td><td>越南電子簽證每人約 TWD 850</td></tr>
-<tr><td>合計</td><td><span class="big">每人約 TWD 21,579.5</span>・4 人總計約 TWD 86,318</td></tr>
-</table>
-<p class="note">以上僅含機票、飯店、巴拿山門票與簽證，未含餐飲、當地交通與其他花費。</p>
-</div>
+<section id="days" data-nav="days">
+  <h2>行程</h2>
 
-<h2>🌤️ 峴港天氣</h2>
-<div class="card">
-<p id="weather-now">正在載入即時天氣…</p>
-<table id="weather-table"><tbody><tr><td>未來 7 天預報</td><td id="weather-days">載入中…</td></tr></tbody></table>
-<p class="note">資料來源：Open-Meteo，開啟頁面時自動更新。12/30–1/3 的逐日預報要到出發前一週左右才查得到，到時再開這個頁面看就好。峴港 12 月底白天約 24–28°C，偶有陣雨，記得帶輕便雨具。</p>
-</div>
+  <article class="card day" data-date="2026-12-30">
+    <div class="day-head"><span class="pill">12/30（三）</span><span class="badge">今天</span><span class="muted">抵達日</span></div>
+    <h3>峴港市區慢慢逛</h3>
+    <ol class="tl">
+      <li class="at"><b>07:20</b><div>華航 CI787 從桃園第一航廈起飛</div></li>
+      <li class="at"><b>09:15</b><div>落地，先去<a class="place" href="https://www.google.com/maps/place/Da+Nang+Daisy+Apartment/@16.0533439,108.2468393,17z/data=!3m1!4b1!4m6!3m5!1s0x314217173029f9cd:0x53d7d3066b109e92!8m2!3d16.0533439!4d108.2468393!16s%2Fg%2F11hbv6pjdt" target="_blank" rel="noopener">住宿</a>放行李</div></li>
+      <li><b>午餐</b><div><a class="place" href="https://www.google.com/maps/place/Mi+Quang+Ba+Vi/@16.0485586,108.2404328,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219cecd0fbb27:0x5482887028d6712d!8m2!3d16.0485586!4d108.2404328!16s%2Fg%2F1vd3s85t" target="_blank" rel="noopener">廣南麵 Mì Quảng Bà Vị</a></div></li>
+      <li class="at"><b>14:00</b><div>住宿開放入住</div></li>
+      <li><b>下午</b><div><a class="place" href="https://www.google.com/maps/place/C%C3%A0+Ph%C3%AA+Mu%E1%BB%91i+Hu%E1%BA%BF+3+-+NCF+Tr%E1%BA%A7n+Ph%C3%BA/@16.0627037,108.223172,17z/data=!3m1!4b1!4m6!3m5!1s0x314219b9f95093ff:0x9c227b38dfe8cb20!8m2!3d16.0627037!4d108.223172!16s%2Fg%2F11t608llp3" target="_blank" rel="noopener">鹽咖啡</a>＋<a class="place" href="https://www.google.com/maps/place/%E8%B6%8A%E5%8D%97%E5%B3%B4%E6%B8%AF%E6%BC%A2%E5%B8%82%E5%A0%B4/@16.0682985,108.224239,17z/data=!3m1!4b1!4m6!3m5!1s0x31421832397ecc0d:0x90b24f8b8cb2873f!8m2!3d16.0682985!4d108.224239!16s%2Fg%2F11fwjy0k_q" target="_blank" rel="noopener">漢市場</a></div></li>
+      <li><b>晚餐</b><div><a class="place" href="https://www.google.com/maps/place/B%C3%A1nh+X%C3%A8o+B%C3%A0+D%C6%B0%E1%BB%A1ng/@16.0588823,108.2135911,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219ca278828ad:0xe50ace1cbe8f6f9f!8m2!3d16.0588772!4d108.216166!16s%2Fg%2F11csqxxgqn" target="_blank" rel="noopener">越南煎餅</a>＋<a class="place" href="https://www.google.com/maps/place/B%C3%81NH+TR%C3%81NG+TH%E1%BB%8AT+HEO+%C4%90%E1%BA%A0I+L%E1%BB%98C+-+QU%C3%81N+N%C3%80NG+TH%C6%A0+3+-+103+Tr%C6%B0ng+N%E1%BB%AF+V%C6%B0%C6%A1ng/@16.0577873,108.220816,17z/data=!3m1!4b1!4m6!3m5!1s0x31421900439c58d9:0xd403142dc8b1439c!8m2!3d16.0577873!4d108.220816!16s%2Fg%2F11vm8vlrp8" target="_blank" rel="noopener">米紙豬肉捲</a>，吃好吃滿（第一天先不吃海鮮）</div></li>
+      <li><b>晚上</b><div><a class="place" href="https://www.google.com/maps/place/Ph%E1%BB%91+%C4%91i+b%E1%BB%99+B%E1%BA%A1ch+%C4%90%E1%BA%B1ng+%C4%90%C3%A0+N%E1%BA%B5ng+-+Danang+walking+street/@16.0595812,108.224016,17z/data=!3m1!4b1!4m6!3m5!1s0x314219001ac03b1b:0x941be3c494d6c70f!8m2!3d16.0595812!4d108.224016!16s%2Fg%2F11y4zs7dmz" target="_blank" rel="noopener">白藤步行街</a>逛新年市集，美食攤位 17:00–22:30</div></li>
+      <li><b>晚上</b><div>睿睿跟宏明去按摩：<a class="place" href="https://www.google.com/maps/place/%EB%B9%A8%EA%B0%84%EA%B7%B8%EB%84%A4+%EB%8B%A4%EB%82%AD/@16.0677263,108.2444251,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3142190067be5553:0x90bb9a6b8fb3f986!8m2!3d16.0677263!4d108.2444251!16s%2Fg%2F11ldsn1wcg" target="_blank" rel="noopener">빨간그네 다낭</a>（45 Hà Bổng，14:00–00:00）</div></li>
+    </ol>
+    <div class="photos one">
+      <figure><img src="images/my-khe.webp" width="816" height="544" loading="lazy" decoding="async" alt="美溪沙灘"><figcaption><a class="place" href="https://www.google.com/maps/place/My+Khe+Beach/@16.0616944,108.2469346,17z/data=!3m1!4b1!4m6!3m5!1s0x31421782f7fa0ee3:0xeafb8ba272ee55ac!8m2!3d16.0616944!4d108.2469346!16s%2Fg%2F1223wyjj" target="_blank" rel="noopener">美溪沙灘</a>，離住宿走路就到</figcaption></figure>
+    </div>
+  </article>
 
-<h2>💱 匯率（台幣 → 越南盾）</h2>
-<div class="card">
-<p><span class="big" id="fx-rate">1 TWD ≈ 786 VND</span><br><span class="note" id="fx-updated">參考價（2026-12-11 市場中間價，開啟頁面時自動更新）</span></p>
-<table>
-<tr><td>100 TWD</td><td id="fx-100">約 78,600 VND</td></tr>
-<tr><td>500 TWD</td><td id="fx-500">約 393,000 VND</td></tr>
-<tr><td>1,000 TWD</td><td id="fx-1000">約 786,000 VND</td></tr>
-<tr><td>5,000 TWD</td><td id="fx-5000">約 3,930,000 VND</td></tr>
-</table>
-<p style="margin-top:12px">換算：<input id="fx-input" type="number" value="1000" min="0" style="width:110px;padding:6px;border:1px solid #ddd;border-radius:8px"> TWD = <strong id="fx-output">約 786,000 VND</strong></p>
-<p class="note">以上為市場中間價，實際換匯或刷卡匯率會略有不同，僅供抓預算參考。</p>
-</div>
+  <article class="card day" data-date="2026-12-31">
+    <div class="day-head"><span class="pill">12/31（四）</span><span class="badge">今天</span><span class="muted">巴拿山＋跨年</span></div>
+    <h3><a class="place" href="https://www.google.com/maps/place/%E5%B7%B4%E6%8B%BF%E5%B1%B1%E5%A4%AA%E9%99%BD%E4%B8%96%E7%95%8C/@16.0265625,108.0328125,17z/data=!3m1!4b1!4m6!3m5!1s0x3141f60e6b3844c9:0x5c53b85f61797909!8m2!3d16.0265625!4d108.0328125!16s%2Fg%2F11b6_zyfvd" target="_blank" rel="noopener">巴拿山</a>黃金橋，晚上白藤街跨年</h3>
+    <ol class="tl">
+      <li class="at"><b>09:30</b><div>起床吃早餐</div></li>
+      <li class="at"><b>10:30</b><div>出發，Grab 7 人座約 45 分鐘</div></li>
+      <li class="at"><b>11:30</b><div>纜車上山，先去<a class="place" href="https://www.google.com/maps/place/Golden+Bridge/@15.9949375,107.9965625,17z/data=!3m1!4b1!4m6!3m5!1s0x3141f73d19c5d38f:0x63766c11470ab50d!8m2!3d15.9949375!4d107.9965625!16s%2Fg%2F11f7r5z2l1" target="_blank" rel="noopener">黃金橋</a>。門票已買好，QR code 直接入場；山上較涼，帶薄外套</div></li>
+      <li class="at"><b>12:30</b><div><a class="place" href="https://www.google.com/maps/place/French+Village+Ba+Na+Hills+Viewpoint/@15.9976324,107.9938935,17z/data=!3m1!4b1!4m6!3m5!1s0x3141f7005277e997:0xc19ce9a6941f12!8m2!3d15.9976324!4d107.9938935!16s%2Fg%2F11xfzsdgqf" target="_blank" rel="noopener">法國村</a>逛逛＋午餐</div></li>
+      <li class="at"><b>14:00</b><div>Fantasy Park＋<a class="place" href="https://www.google.com/maps/place/Khu+xe+tr%C6%B0%E1%BB%A3t+%E1%BB%91ng+Alpine+Coaster/@15.997109,107.9889663,17z/data=!3m1!4b1!4m6!3m5!1s0x3141f6fcd2529499:0xcc98ff1b275f36d2!8m2!3d15.997109!4d107.9889663!16s%2Fg%2F11hbk4m435" target="_blank" rel="noopener">Alpine Coaster 山坡滑車</a></div></li>
+      <li class="at"><b>16:00</b><div>下山，再晚容易起霧</div></li>
+      <li class="at"><b>17:00</b><div>回住宿休息吃晚餐</div></li>
+      <li class="at"><b>19:00</b><div>道路約此時封閉；主舞台表演 19:00–22:00</div></li>
+      <li class="at"><b>21:00</b><div>到<a class="place" href="https://www.google.com/maps/place/Ph%E1%BB%91+%C4%91i+b%E1%BB%99+B%E1%BA%A1ch+%C4%90%E1%BA%B1ng+%C4%90%C3%A0+N%E1%BA%B5ng+-+Danang+walking+street/@16.0595812,108.224016,17z/data=!3m1!4b1!4m6!3m5!1s0x314219001ac03b1b:0x941be3c494d6c70f!8m2!3d16.0595812!4d108.224016!16s%2Fg%2F11y4zs7dmz" target="_blank" rel="noopener">白藤街</a>漢江邊跨年，建議 21:00 前到河邊卡位</div></li>
+      <li class="at"><b>23:00</b><div>花船遊行＋倒數</div></li>
+      <li class="at"><b>00:00</b><div>煙火約 3–5 分鐘，<a class="place" href="https://www.google.com/maps/place/Dragon+Bridge/@16.0611042,108.2276926,17z/data=!3m1!4b1!4m6!3m5!1s0x31421996588a512f:0x493b652aa06b12e!8m2!3d16.0611042!4d108.2276926!16s%2Fm%2F0b73rjx" target="_blank" rel="noopener">龍橋</a>同時噴火噴水</div></li>
+    </ol>
+    <div class="photos">
+      <figure><img src="images/golden-bridge.webp" width="720" height="540" loading="lazy" decoding="async" alt="巴拿山黃金橋，巨手托著金色步道"><figcaption>黃金橋，巨手托著金色步道</figcaption></figure>
+      <figure><img src="images/french-village.webp" width="720" height="720" loading="lazy" decoding="async" alt="夕陽下的巴拿山法國村"><figcaption>法國村</figcaption></figure>
+      <figure><img src="images/alpine-coaster.webp" width="720" height="540" loading="lazy" decoding="async" alt="巴拿山 Alpine Coaster 山坡滑車軌道"><figcaption>Alpine Coaster 山坡滑車</figcaption></figure>
+      <figure><img src="images/dragon-bridge.webp" width="720" height="480" loading="lazy" decoding="async" alt="峴港龍橋夜景"><figcaption>龍橋夜景，跨年夜來看噴火秀</figcaption></figure>
+    </div>
+  </article>
 
-<h2>✅ 出發前待辦</h2>
-<ul>
-<li><strong>12/14（一）</strong>：上越南電子簽證官網查詢結果並列印（結果不會用 Email 寄來，要自己查）。</li>
-<li><strong>12/21（一）</strong>：飯店房費預計扣款。</li>
-<li><strong>12/23（三）18:00 前</strong>（飯店當地時間）：飯店免費取消期限。</li>
-<li><strong>12/30（三）早上</strong>：07:20 起飛，建議提早到桃園機場第一航廈辦理報到。</li>
-<li><strong>待確認</strong>：越南上網 eSIM、機場往返住宿的交通。</li>
-</ul>
-<p><a class="btn" href="https://hsuping.github.io/vietnam-evisa-guide/" target="_blank">📋 越南電子簽證指南</a></p>
+  <article class="card day" data-date="2027-01-01">
+    <div class="day-head"><span class="pill">1/1（五）</span><span class="badge">今天</span><span class="muted">自由活動</span></div>
+    <h3>睡到自然醒，峴港市區慢慢逛</h3>
+    <ol class="tl">
+      <li><b>整天</b><div>跨年後休息日：<a class="place" href="https://www.google.com/maps/place/My+Khe+Beach/@16.0616944,108.2469346,17z/data=!3m1!4b1!4m6!3m5!1s0x31421782f7fa0ee3:0xeafb8ba272ee55ac!8m2!3d16.0616944!4d108.2469346!16s%2Fg%2F1223wyjj" target="_blank" rel="noopener">美溪沙灘</a>、<a class="place" href="https://www.google.com/maps/place/%E8%B6%8A%E5%8D%97%E5%B3%B4%E6%B8%AF%E6%BC%A2%E5%B8%82%E5%A0%B4/@16.0682985,108.224239,17z/data=!3m1!4b1!4m6!3m5!1s0x31421832397ecc0d:0x90b24f8b8cb2873f!8m2!3d16.0682985!4d108.224239!16s%2Fg%2F11fwjy0k_q" target="_blank" rel="noopener">漢市場</a>、咖啡廳，或去夜店區晃晃</div></li>
+      <li class="at"><b>21:00</b><div>可看<a class="place" href="https://www.google.com/maps/place/Dragon+Bridge/@16.0611042,108.2276926,17z/data=!3m1!4b1!4m6!3m5!1s0x31421996588a512f:0x493b652aa06b12e!8m2!3d16.0611042!4d108.2276926!16s%2Fm%2F0b73rjx" target="_blank" rel="noopener">龍橋</a>噴火秀</div></li>
+    </ol>
+    <p class="aside">這幾天預報容易下雨，防水外套和傘帶著。</p>
+  </article>
 
-<footer>資料來源：Trip.com 訂單，2026-12-10 查核；費用為使用者提供的簽證估算。行程如有變動，以訂單與航空公司公告為準。<br>天氣資料：Open-Meteo；匯率資料：Frankfurter（歐洲央行參考匯率），僅供參考。<br>注意：本頁為公開分享用，未放訂位代號、簽證註冊碼與付款卡號等敏感資訊。<br>頁面照片取自網路公開旅遊圖片，版權屬原作者。</footer>
+  <article class="card day" data-date="2027-01-02">
+    <div class="day-head"><span class="pill">1/2（六）</span><span class="badge">今天</span><span class="muted">會安</span></div>
+    <h3><a class="place" href="https://www.google.com/maps/place/Ph%E1%BB%91+C%E1%BB%95+H%E1%BB%99i+An/@15.8786082,108.3326924,17z/data=!3m1!4b1!4m6!3m5!1s0x31420f0062ae7c13:0xdea0701c8330039c!8m2!3d15.8786082!4d108.3326924!16s%2Fg%2F11m_62jvyq" target="_blank" rel="noopener">會安古城</a>下午四點到，待到晚上</h3>
+    <ol class="tl">
+      <li class="at"><b>15:00</b><div>出發，車程約 40–55 分鐘。去程就把回程車訂好</div></li>
+      <li class="at"><b>16:00</b><div>到會安，趁天亮逛古城、<a class="place" href="https://www.google.com/maps/place/Japanese+Bridge/@15.8770873,108.3260704,17z/data=!3m1!4b1!4m6!3m5!1s0x31420e7c2d02ec59:0x765864d6697d4846!8m2!3d15.8770873!4d108.3260704!16s%2Fg%2F122xw9sk" target="_blank" rel="noopener">日本橋</a>。古城門票 120,000 VND</div></li>
+      <li><b>黃昏</b><div>燈籠亮起後坐懷河小船</div></li>
+      <li class="at"><b>18:30</b><div>吃晚餐：高樓麵、白玫瑰</div></li>
+      <li class="at"><b>21:00<small>前</small></b><div>回程。22:00 後會安很難叫車</div></li>
+    </ol>
+    <div class="photos one">
+      <figure><img src="images/hoi-an.webp" width="800" height="532" loading="lazy" decoding="async" alt="會安燈籠街"><figcaption>會安燈籠街，入夜後整條街都亮起來</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="card day" data-date="2027-01-03">
+    <div class="day-head"><span class="pill">1/3（日）</span><span class="badge">今天</span><span class="muted">回程</span></div>
+    <h3>早上自由活動，12:00 前退房</h3>
+    <ol class="tl">
+      <li><b>早上</b><div>自由活動</div></li>
+      <li class="at"><b>12:00<small>前</small></b><div>退房</div></li>
+      <li class="at"><b>18:25</b><div>星宇 JX704 從峴港第二航廈起飛</div></li>
+      <li class="at"><b>22:10</b><div>抵達桃園第二航廈</div></li>
+    </ol>
+  </article>
+
+  <p class="aside">巴拿山已改到 12/31（天氣最好的一天），門票買好。會安燈籠和放水燈每天晚上都有；跨年夜和週末人潮多，熱門景點和用車建議提早安排。</p>
+</section>
+
+<section id="weather" data-nav="days">
+  <h2>行程天氣</h2>
+  <div class="card">
+    <p id="weather-now" hidden></p>
+    <ul class="rows" id="weather-days">
+      <li class="wx"><span class="pill">12/30（三）</span><span>–</span><b></b><p class="muted">預報載入中</p></li>
+      <li class="wx"><span class="pill">12/31（四）</span><span>–</span><b></b><p class="muted">預報載入中</p></li>
+      <li class="wx"><span class="pill">1/1（五）</span><span>–</span><b></b><p class="muted">預報載入中</p></li>
+      <li class="wx"><span class="pill">1/2（六）</span><span>–</span><b></b><p class="muted">預報載入中</p></li>
+      <li class="wx"><span class="pill">1/3（日）</span><span>–</span><b></b><p class="muted">預報載入中</p></li>
+    </ul>
+    <p class="aside">峴港市區預報，來自 Open-Meteo，開啟頁面時自動更新。</p>
+  </div>
+</section>
+
+<section id="food" data-nav="food">
+  <h2>必吃美食</h2>
+  <div class="card">
+    <div class="photos" style="margin:0 0 18px">
+      <figure><img src="images/mi-quang.webp" width="720" height="450" loading="lazy" decoding="async" alt="廣南麵"><figcaption>廣南麵 Mì Quảng</figcaption></figure>
+      <figure><img src="images/banh-xeo.webp" width="720" height="406" loading="lazy" decoding="async" alt="越南煎餅"><figcaption>越南煎餅 Bánh Xèo</figcaption></figure>
+    </div>
+    <ul class="rows">
+      <li>
+        <div class="row-head"><h3>廣南麵</h3><span class="pill">12/30 午餐</span></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Mi+Quang+Ba+Vi/@16.0485586,108.2404328,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219cecd0fbb27:0x5482887028d6712d!8m2!3d16.0485586!4d108.2404328!16s%2Fg%2F1vd3s85t" target="_blank" rel="noopener">Mì Quảng Bà Vị</a><p>49 An Thượng 18，離住宿近</p></div>
+      </li>
+      <li>
+        <div class="row-head"><h3>鹽咖啡</h3><span class="pill">12/30 下午</span></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/C%C3%A0+Ph%C3%AA+Mu%E1%BB%91i+Hu%E1%BA%BF+3+-+NCF+Tr%E1%BA%A7n+Ph%C3%BA/@16.0627037,108.223172,17z/data=!3m1!4b1!4m6!3m5!1s0x314219b9f95093ff:0x9c227b38dfe8cb20!8m2!3d16.0627037!4d108.223172!16s%2Fg%2F11t608llp3" target="_blank" rel="noopener">Cà Phê Muối Huế 3</a><p>254 Trần Phú，海洲區，06:30–22:00。峴港鹽咖啡的指標店</p></div>
+      </li>
+      <li>
+        <div class="row-head"><h3>越南煎餅</h3><span class="pill">12/30 晚餐</span></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/B%C3%A1nh+X%C3%A8o+B%C3%A0+D%C6%B0%E1%BB%A1ng/@16.0588823,108.2135911,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219ca278828ad:0xe50ace1cbe8f6f9f!8m2!3d16.0588772!4d108.216166!16s%2Fg%2F11csqxxgqn" target="_blank" rel="noopener">Bánh Xèo Bà Dưỡng</a><p>280/23 Hoàng Diệu，09:30–21:30。巷子裡的老店，開業 30 年以上</p></div>
+      </li>
+      <li>
+        <div class="row-head"><h3>米紙豬肉捲</h3><span class="pill">12/30 晚餐</span></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/B%C3%81NH+TR%C3%81NG+TH%E1%BB%8AT+HEO+%C4%90%E1%BA%A0I+L%E1%BB%98C+-+QU%C3%81N+N%C3%80NG+TH%C6%A0+3+-+103+Tr%C6%B0ng+N%E1%BB%AF+V%C6%B0%C6%A1ng/@16.0577873,108.220816,17z/data=!3m1!4b1!4m6!3m5!1s0x31421900439c58d9:0xd403142dc8b1439c!8m2!3d16.0577873!4d108.220816!16s%2Fg%2F11vm8vlrp8" target="_blank" rel="noopener">Bánh Tráng Thịt Heo Đại Lộc</a><p>103 Trưng Nữ Vương，海洲區，營業到 21:00，4.7 星（原 Quán Trần 已歇業）</p></div>
+      </li>
+      <li>
+        <h3>魚板米線</h3>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/H%E1%BB%9Dn+Fishcake+Noodle+Soup/@16.0741012,108.221255,17z/data=!3m1!4b1!4m6!3m5!1s0x31421830bf37a769:0x8f1eba28598104ed!8m2!3d16.0741012!4d108.221255!16s%2Fg%2F11r8_gz51" target="_blank" rel="noopener">Bún chả cá Bà Hờn</a><p>113/3 Nguyễn Chí Thanh，海洲區，適合當早餐</p></div>
+      </li>
+      <li>
+        <h3>海鮮</h3>
+        <p>第一天先不吃，怕吃壞肚子，排後面幾天。記得先挑活海鮮、確認秤重計價。</p>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Be+Man+Restaurant/@16.0820695,108.2473865,17z/data=!3m1!4b1!4m6!3m5!1s0x3142177e2337b745:0x1489c230ee739854!8m2!3d16.0820695!4d108.2473865!16s%2Fg%2F12ltdh_4z" target="_blank" rel="noopener">Hải Sản Bé Mặn</a><p>Lô 8 Võ Nguyên Giáp，美溪海灘邊，09:00–24:00，離住宿最近。米其林必比登推薦，招牌薑蔥蒸魷魚</p></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Nam+Danh+Seafood/@16.1022967,108.2533986,17z/data=!3m1!4b1!4m6!3m5!1s0x314217e3980e8991:0xe10070aa2c0a3e13!8m2!3d16.1022967!4d108.2533986!16s%2Fg%2F11dfjyg4kt" target="_blank" rel="noopener">Hải Sản Năm Đảnh</a><p>139/59/38 Trần Quang Khải，山茶區，10:00–22:00。在地人愛的平價選擇，一人約 60,000–100,000 VND</p></div>
+      </li>
+      <li>
+        <div class="row-head"><h3>會安法國麵包</h3><span class="pill">1/2 順路吃</span></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Madam+Khanh+-+The+Banh+Mi+Queen/@15.8805973,108.3279338,17z/data=!3m1!4b1!4m6!3m5!1s0x31420e7943de2173:0x4296bf40af5321a7!8m2!3d15.8805973!4d108.3279338!16s%2Fg%2F11b69hc1gc" target="_blank" rel="noopener">Madam Khanh</a></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/B%C3%A1nh+M%C3%AC+Ph%C6%B0%E1%BB%A3ng/@15.878499,108.3320488,17z/data=!3m1!4b1!4m6!3m5!1s0x31420dd587dbb975:0xd214dd792e0869d7!8m2!3d15.878499!4d108.3320488!16s%2Fg%2F12lkls2cp" target="_blank" rel="noopener">Bánh Mì Phượng</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="stay" data-nav="stay">
+  <h2>住宿</h2>
+  <div class="card">
+    <h3><a class="place" href="https://www.google.com/maps/place/Da+Nang+Daisy+Apartment/@16.0533439,108.2468393,17z/data=!3m1!4b1!4m6!3m5!1s0x314217173029f9cd:0x53d7d3066b109e92!8m2!3d16.0533439!4d108.2468393!16s%2Fg%2F11hbv6pjdt" target="_blank" rel="noopener">Da Nang Daisy Apartment</a></h3>
+    <p style="margin-bottom:14px">51 Trần Bạch Đằng, Phước Mỹ, Ngu Hanh Son, Da Nang</p>
+    <table>
+      <tr><th scope="row">入住</th><td>12/30（三）14:00–22:00</td></tr>
+      <tr><th scope="row">退房</th><td>1/3（日）12:00 前</td></tr>
+      <tr><th scope="row">房型</th><td>海景兩臥室公寓 1 間，65㎡，2 張大床，4 位成人，不含餐點</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="flights" data-nav="flights">
+  <h2>機票</h2>
+  <div class="card">
+    <h3>去程：華航 CI787</h3>
+    <p>12/30（三）台北桃園 TPE 第一航廈 07:20 → 峴港 DAD 第二航廈 09:15</p>
+    <p class="muted">A321neo，經濟艙，約 2 小時 55 分</p>
+  </div>
+  <div class="card">
+    <h3>回程：星宇 JX704</h3>
+    <p>1/3（日）峴港 DAD 第二航廈 18:25 → 台北桃園 TPE 第二航廈 22:10</p>
+    <p class="muted">A321neo，經濟艙，約 2 小時 45 分</p>
+  </div>
+  <p class="aside">起降都是當地時間，同行 4 位成人。</p>
+</section>
+
+<section id="baggage" data-nav="flights">
+  <h2>行李（每人）</h2>
+  <div class="card">
+    <table>
+      <tr><th scope="row">去程</th><td>托運 1 件 23 公斤＋手提 1 件 7 公斤（另可帶 1 件個人物品）</td></tr>
+      <tr><th scope="row">回程</th><td>托運 2 件、各 23 公斤＋手提 1 件 7 公斤（另可帶 1 件個人物品）</td></tr>
+      <tr><th scope="row">尺寸</th><td>托運三邊總和 158 公分內；手提 56 × 36 × 23 公分內</td></tr>
+    </table>
+    <p class="aside">去程只有一件托運，回程有兩件，買伴手禮回來比較有空間。</p>
+  </div>
+</section>
+
+<section id="cost" data-nav="cost">
+  <h2>費用（4 人均分）</h2>
+  <div class="card">
+    <div class="due">
+      <p>每人應付主揪</p>
+      <strong>NT$3,232.5</strong>
+      <p>住宿 2,101.5＋巴拿山門票 1,131</p>
+    </div>
+    <table class="money">
+      <thead><tr><th scope="col">NT$</th><th scope="col">4 人總計</th><th scope="col">每人</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">機票</th><td>69,988</td><td>17,497</td></tr>
+        <tr><th scope="row">住宿</th><td>8,406</td><td>2,101.5</td></tr>
+        <tr><th scope="row">巴拿山</th><td>4,524</td><td>1,131</td></tr>
+        <tr><th scope="row">簽證</th><td>約 3,400</td><td>約 850</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">合計</th><td>約 86,318</td><td>約 21,579.5</td></tr></tfoot>
+    </table>
+    <p class="aside">住宿每人每晚約 NT$525.4。未含餐飲、當地交通與其他花費。</p>
+  </div>
+</section>
+
+<section id="fx" data-nav="cost">
+  <h2>匯率（台幣換越南盾）</h2>
+  <div class="card">
+    <p class="rate" id="fx-rate">NT$1 ≈ 786 VND</p>
+    <p class="muted" id="fx-updated">參考價（2026-12-11 市場中間價，開啟頁面時自動更新）</p>
+    <div class="fx-form"><label for="fx-input">換算 NT$</label><input id="fx-input" type="number" inputmode="decimal" value="1000" min="0"><strong id="fx-output" aria-live="polite">約 786,000 VND</strong></div>
+    <table>
+      <tr><th scope="row">NT$100</th><td id="fx-100">約 78,600 VND</td></tr>
+      <tr><th scope="row">NT$500</th><td id="fx-500">約 393,000 VND</td></tr>
+      <tr><th scope="row">NT$1,000</th><td id="fx-1000">約 786,000 VND</td></tr>
+      <tr><th scope="row">NT$5,000</th><td id="fx-5000">約 3,930,000 VND</td></tr>
+    </table>
+    <p class="aside">市場中間價，實際換匯或刷卡匯率會略有不同，僅供抓預算參考。</p>
+  </div>
+</section>
+
+<section id="todo">
+  <h2>出發前待辦</h2>
+  <div class="card">
+    <ul class="todo">
+      <li><label><input type="checkbox" data-todo="evisa"><span><strong>12/14（一）</strong>：上越南電子簽證官網查詢結果並列印（結果不會用 Email 寄來，要自己查）</span></label></li>
+      <li><label><input type="checkbox" data-todo="hotel-charge"><span><strong>12/21（一）</strong>：飯店房費預計扣款</span></label></li>
+      <li><label><input type="checkbox" data-todo="hotel-cancel"><span><strong>12/23（三）18:00 前</strong>（飯店當地時間）：飯店免費取消期限</span></label></li>
+      <li><label><input type="checkbox" data-todo="checkin"><span><strong>12/30（三）早上</strong>：07:20 起飛，建議提早到桃園機場第一航廈辦理報到</span></label></li>
+      <li><label><input type="checkbox" data-todo="esim"><span><strong>待確認</strong>：越南上網 eSIM</span></label></li>
+      <li><label><input type="checkbox" data-todo="transfer"><span><strong>待確認</strong>：機場往返住宿的交通</span></label></li>
+    </ul>
+    <a class="btn" href="https://hsuping.github.io/vietnam-evisa-guide/" target="_blank" rel="noopener">越南電子簽證指南</a>
+  </div>
+</section>
+
+</main>
+
+<footer>資料來源：Trip.com 訂單，2026-12-10 查核；簽證費用為使用者提供的估算。行程如有變動，以訂單與航空公司公告為準。<br>天氣資料：Open-Meteo；匯率資料：Frankfurter，僅供參考。<br>本頁為公開分享用，未放訂位代號、簽證註冊碼與付款卡號等敏感資訊。<br>頁面照片取自網路公開旅遊圖片，版權屬原作者。</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
 <script>
 (function(){
-  var FALLBACK_FX = 786;
-  var fxRate = FALLBACK_FX;
+  var $ = function(id){ return document.getElementById(id); };
+  var each = function(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+
+  /* 今天：依裝置日期標示當天卡片，行程期間開頁自動捲到當天 */
+  var days = document.querySelectorAll('.day');
+  function today(){
+    var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function markToday(){
+    var t = today(), hit = null;
+    each('.day', function(el){
+      var on = el.getAttribute('data-date') === t;
+      el.classList.toggle('is-today', on);
+      if (on) { el.setAttribute('aria-current', 'date'); hit = el; } else el.removeAttribute('aria-current');
+    });
+    return hit;
+  }
+  var todayCard = markToday();
+  if (todayCard && !location.hash) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    todayCard.scrollIntoView({behavior: 'instant', block: 'start'});
+  }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) markToday(); });
+
+  /* 導覽：標示目前區塊 */
+  var bar = document.querySelector('.nav ul'), links = document.querySelectorAll('.nav a');
+  var sections = document.querySelectorAll('main > section'), current = null, ticking = false;
+  function updateNav(){
+    ticking = false;
+    var name = null;
+    Array.prototype.forEach.call(sections, function(s){ if (s.getBoundingClientRect().top <= 120) name = s.getAttribute('data-nav'); });
+    if (name === current) return;
+    current = name;
+    Array.prototype.forEach.call(links, function(a){
+      if (a.getAttribute('href') === '#' + name) {
+        a.setAttribute('aria-current', 'true');
+        if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+      } else a.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(updateNav); } }, {passive: true});
+  updateNav();
+
+  /* 照片淡入 */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+    }, {rootMargin: '0px 0px -8% 0px'});
+    each('.photos img', function(i){ io.observe(i); });
+  } else each('.photos img', function(i){ i.classList.add('seen'); });
+
+  /* 分享 */
+  var toastTimer;
+  function toast(msg){
+    $('toast').textContent = msg; $('toast').classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ $('toast').classList.remove('show'); }, 2200);
+  }
+  function copyFallback(text){
+    var t = document.createElement('textarea'), ok = false;
+    t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    t.remove(); return ok;
+  }
+  $('share').addEventListener('click', function(){
+    var url = location.href.split(/[?#]/)[0];
+    var done = function(ok){ toast(ok ? '已複製連結' : '無法複製，請從網址列複製'); };
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(url).then(function(){ done(true); }, function(){ done(copyFallback(url)); });
+    else done(copyFallback(url));
+  });
+
+  /* 待辦：勾選狀態存在這台裝置 */
+  var KEY = 'da-nang-todo', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  each('[data-todo]', function(box){
+    var id = box.getAttribute('data-todo');
+    box.checked = !!saved[id];
+    box.addEventListener('change', function(){
+      saved[id] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+
+  /* 匯率 */
+  var fxRate = 786;
   function fmt(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function renderFx(){
-    document.getElementById('fx-rate').textContent = '1 TWD ≈ ' + fmt(fxRate) + ' VND';
-    document.getElementById('fx-100').textContent = '約 ' + fmt(100*fxRate) + ' VND';
-    document.getElementById('fx-500').textContent = '約 ' + fmt(500*fxRate) + ' VND';
-    document.getElementById('fx-1000').textContent = '約 ' + fmt(1000*fxRate) + ' VND';
-    document.getElementById('fx-5000').textContent = '約 ' + fmt(5000*fxRate) + ' VND';
-    var v = parseFloat(document.getElementById('fx-input').value) || 0;
-    document.getElementById('fx-output').textContent = '約 ' + fmt(v*fxRate) + ' VND';
+    $('fx-rate').textContent = 'NT$1 ≈ ' + fmt(fxRate) + ' VND';
+    [100, 500, 1000, 5000].forEach(function(n){ $('fx-' + n).textContent = '約 ' + fmt(n * fxRate) + ' VND'; });
+    $('fx-output').textContent = '約 ' + fmt((parseFloat($('fx-input').value) || 0) * fxRate) + ' VND';
   }
-  document.getElementById('fx-input').addEventListener('input', renderFx);
-  fetch('https://api.frankfurter.app/latest?from=TWD&to=VND').then(function(r){ return r.json(); }).then(function(d){
-    if (d && d.rates && d.rates.VND) {
-      fxRate = d.rates.VND;
-      document.getElementById('fx-updated').textContent = '即時中間價（更新於 ' + (d.date || '') + '，開啟頁面時自動更新）';
-      renderFx();
+  $('fx-input').addEventListener('input', renderFx);
+  fetch('https://api.frankfurter.dev/v2/rates?base=TWD&quotes=VND').then(function(r){ return r.json(); }).then(function(d){
+    if (!d || !d[0] || !d[0].rate) return;
+    fxRate = d[0].rate;
+    $('fx-updated').textContent = '市場中間價，更新於 ' + d[0].date;
+    renderFx();
+  }).catch(function(){});
+
+  /* 天氣：只取行程五天 */
+  var W = {0:'晴朗',1:'大致晴朗',2:'多雲',3:'陰天',45:'霧',48:'霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'雨',65:'大雨',66:'凍雨',67:'凍雨',71:'小雪',73:'雪',75:'大雪',80:'陣雨',81:'陣雨',82:'強陣雨',95:'雷雨',96:'雷雨',99:'雷雨'};
+  var rows = $('weather-days').children;
+  function advice(date, code, min, rain){
+    var tips = [];
+    if (rain >= 50 || code >= 61) tips.push('帶傘或防水外套');
+    else if (rain >= 20 || code >= 51) tips.push('包包放把摺傘備用');
+    if (date === '2026-12-31') tips.push('山上較涼，帶薄外套');
+    else if (min < 21) tips.push('早晚偏涼，帶薄外套');
+    return tips.length ? tips.join('；') : '不太會下雨，輕裝就好';
+  }
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=16.0544&longitude=108.2022&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Asia%2FHo_Chi_Minh&start_date=2026-12-30&end_date=2027-01-03').then(function(r){
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function(d){
+    var w = d.daily;
+    for (var i = 0; i < days.length; i++) {
+      var k = w.time.indexOf(days[i].getAttribute('data-date'));
+      if (k < 0 || w.temperature_2m_max[k] == null) continue;
+      var rain = w.precipitation_probability_max[k], code = w.weather_code[k];
+      rows[i].children[1].textContent = W[code] || '';
+      rows[i].children[2].textContent = Math.round(w.temperature_2m_min[k]) + '–' + Math.round(w.temperature_2m_max[k]) + '°C';
+      rows[i].children[3].textContent = (rain == null ? '' : '降雨機率 ' + rain + '%。') + advice(w.time[k], code, w.temperature_2m_min[k], rain);
     }
-  }).catch(function(){ renderFx(); });
-  renderFx();
-  var W = {0:'晴朗',1:'大致晴朗',2:'多雲',3:'陰天',45:'霧',48:'霧',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'雨',65:'大雨',66:'凍雨',67:'凍雨',71:'小雪',73:'雪',75:'大雪',80:'陣雨',81:'陣雨',82:'強陣雨',95:'雷雨'};
-  var WD = ['週日','週一','週二','週三','週四','週五','週六'];
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=16.0544&longitude=108.2022&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Asia%2FHo_Chi_Minh&forecast_days=7').then(function(r){ return r.json(); }).then(function(d){
-    if (!d || !d.daily) return;
-    var cur = d.current;
-    document.getElementById('weather-now').innerHTML = '目前峴港 <strong>' + Math.round(cur.temperature_2m) + '°C</strong>，' + (W[cur.weather_code] || '') + '，濕度 ' + cur.relative_humidity_2m + '%';
-    var rows = '';
-    for (var i = 0; i < d.daily.time.length; i++) {
-      var dt = new Date(d.daily.time[i] + 'T12:00:00');
-      var label = (i === 0 ? '今天 ' : '') + (dt.getMonth()+1) + '/' + dt.getDate() + '（' + WD[dt.getDay()] + '）';
-      rows += '<tr><td>' + label + '</td><td>' + (W[d.daily.weather_code[i]] || '') + '，' + Math.round(d.daily.temperature_2m_min[i]) + '–' + Math.round(d.daily.temperature_2m_max[i]) + '°C，降雨機率 ' + (d.daily.precipitation_probability_max[i] == null ? '—' : d.daily.precipitation_probability_max[i] + '%') + '</td></tr>';
+    if (todayCard && d.current) {
+      $('weather-now').textContent = '現在 ' + Math.round(d.current.temperature_2m) + '°C，' + (W[d.current.weather_code] || '') + '，濕度 ' + d.current.relative_humidity_2m + '%';
+      $('weather-now').style.marginBottom = '14px';
+      $('weather-now').hidden = false;
     }
-    document.getElementById('weather-table').innerHTML = '<tbody>' + rows + '</tbody>';
   }).catch(function(){
-    document.getElementById('weather-now').textContent = '即時天氣載入失敗，請稍後再開一次。峴港 12 月中旬約 26–30°C，偶有陣雨。';
-    document.getElementById('weather-days').textContent = '載入失敗';
+    for (var i = 0; i < rows.length; i++) rows[i].children[3].textContent = i ? '帶輕便雨具' : '預報載入失敗，連上網路後重新整理。12 月底白天約 24–28°C，偶有陣雨，帶輕便雨具';
   });
 })();
 </script>
