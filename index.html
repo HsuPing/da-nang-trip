@@ -200,6 +200,19 @@
   .wx p{grid-column:1/-1}
   .shop{margin-top:8px}
   .shop+.shop{margin-top:20px}
+  /* 品項和價格：字小一級、不加粗，店名仍是主角 */
+  .dishes{margin-top:6px;font-size:15px;line-height:1.5}
+  .dishes li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:4px 0}
+  .dishes i,.dishes em,.plan i{font-style:normal;color:var(--muted)}
+  .dishes i,.dishes em{font-size:14px;line-height:1.45}
+  .dishes b{font-weight:400}
+  .dishes b,.dishes em{text-align:right;font-variant-numeric:tabular-nums}
+  .dishes .one{display:flex}
+  .dishes .one span{flex:1}
+  .dishes .one em{min-width:88px}
+  .plan{margin-top:10px;font-size:15px;line-height:1.5}
+  .plan+.dishes{margin-top:0}
+  .src{margin-top:4px;font-size:14px;line-height:1.5;color:var(--muted)}
 
   /* 資料表 */
   table{width:100%;border-collapse:collapse}
@@ -430,42 +443,123 @@
     <ul class="rows">
       <li>
         <div class="row-head"><h3>廣南麵</h3><span class="pill">12/30 午餐</span></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Mi+Quang+Ba+Vi/@16.0485586,108.2404328,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219cecd0fbb27:0x5482887028d6712d!8m2!3d16.0485586!4d108.2404328!16s%2Fg%2F1vd3s85t" target="_blank" rel="noopener">Mì Quảng Bà Vị</a><p>49 An Thượng 18，離住宿近</p></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Mi+Quang+Ba+Vi/@16.0485586,108.2404328,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219cecd0fbb27:0x5482887028d6712d!8m2!3d16.0485586!4d108.2404328!16s%2Fg%2F1vd3s85t" target="_blank" rel="noopener">Mì Quảng Bà Vị</a><p>49 An Thượng 18，離住宿近</p>
+        <ul class="dishes">
+          <li><span>蝦肉廣南麵</span><em>價格未查證</em><i lang="vi">Mì tôm thịt</i></li>
+          <li><span>綜合廣南麵</span><em>價格未查證</em><i lang="vi">Mì thập cẩm</i></li>
+        </ul>
+        <p class="src">這家分店查不到價目。市區本店一碗約 30,000–55,000₫（<span data-vnd="30000-55000">約 NT$38–70</span>），2026/3 資料</p>
+        </div>
       </li>
       <li>
         <div class="row-head"><h3>鹽咖啡</h3><span class="pill">12/30 下午</span></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/C%C3%A0+Ph%C3%AA+Mu%E1%BB%91i+Hu%E1%BA%BF+3+-+NCF+Tr%E1%BA%A7n+Ph%C3%BA/@16.0627037,108.223172,17z/data=!3m1!4b1!4m6!3m5!1s0x314219b9f95093ff:0x9c227b38dfe8cb20!8m2!3d16.0627037!4d108.223172!16s%2Fg%2F11t608llp3" target="_blank" rel="noopener">Cà Phê Muối Huế 3</a><p>254 Trần Phú，海洲區，06:30–22:00。峴港鹽咖啡的指標店</p></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/C%C3%A0+Ph%C3%AA+Mu%E1%BB%91i+Hu%E1%BA%BF+3+-+NCF+Tr%E1%BA%A7n+Ph%C3%BA/@16.0627037,108.223172,17z/data=!3m1!4b1!4m6!3m5!1s0x314219b9f95093ff:0x9c227b38dfe8cb20!8m2!3d16.0627037!4d108.223172!16s%2Fg%2F11t608llp3" target="_blank" rel="noopener">Cà Phê Muối Huế 3</a><p>254 Trần Phú，海洲區，06:30–22:00。峴港鹽咖啡的指標店</p>
+        <ul class="dishes">
+          <li><span>鹽咖啡</span><b>29,000₫</b><i lang="vi">Cà phê muối</i><em data-vnd="29000">約 NT$37</em></li>
+          <li><span>鹽咖啡大杯</span><b>39,000₫</b><i lang="vi">Size lớn</i><em data-vnd="39000">約 NT$50</em></li>
+          <li><span>椰子咖啡</span><b>32,000₫</b><i lang="vi">Cà phê dừa</i><em data-vnd="32000">約 NT$41</em></li>
+          <li><span>鹽可可</span><b>29,000₫</b><i lang="vi">Ca cao muối</i><em data-vnd="29000">約 NT$37</em></li>
+        </ul>
+        <p class="src">網站整理的店內菜單，鹽咖啡有 2026/11 評論佐證</p>
+        </div>
       </li>
       <li>
         <div class="row-head"><h3>越南煎餅</h3><span class="pill">12/30 晚餐</span></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/B%C3%A1nh+X%C3%A8o+B%C3%A0+D%C6%B0%E1%BB%A1ng/@16.0588823,108.2135911,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219ca278828ad:0xe50ace1cbe8f6f9f!8m2!3d16.0588772!4d108.216166!16s%2Fg%2F11csqxxgqn" target="_blank" rel="noopener">Bánh Xèo Bà Dưỡng</a><p>280/23 Hoàng Diệu，09:30–21:30。巷子裡的老店，開業 30 年以上</p></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/B%C3%A1nh+X%C3%A8o+B%C3%A0+D%C6%B0%E1%BB%A1ng/@16.0588823,108.2135911,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219ca278828ad:0xe50ace1cbe8f6f9f!8m2!3d16.0588772!4d108.216166!16s%2Fg%2F11csqxxgqn" target="_blank" rel="noopener">Bánh Xèo Bà Dưỡng</a><p>280/23 Hoàng Diệu，09:30–21:30。巷子裡的老店，開業 30 年以上</p>
+        <ul class="dishes">
+          <li><span>越南煎餅</span><b>90,000₫</b><i lang="vi">Bánh xèo</i><em data-vnd="90000">約 NT$115</em></li>
+          <li><span>烤豬肉串</span><b>40,000₫</b><i lang="vi">Nem lụi</i><em data-vnd="40000">約 NT$51</em></li>
+          <li><span>葉包烤牛肉</span><b>100,000₫</b><i lang="vi">Bò nướng lá lốt</i><em data-vnd="100000">約 NT$127</em></li>
+        </ul>
+        <p class="src">煎餅是 2026/11 評論價，另外兩樣出自 Trip.com 遊記，日期不明</p>
+        </div>
       </li>
       <li>
         <div class="row-head"><h3>米紙豬肉捲</h3><span class="pill">12/30 晚餐</span></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/B%C3%81NH+TR%C3%81NG+TH%E1%BB%8AT+HEO+%C4%90%E1%BA%A0I+L%E1%BB%98C+-+QU%C3%81N+N%C3%80NG+TH%C6%A0+3+-+103+Tr%C6%B0ng+N%E1%BB%AF+V%C6%B0%C6%A1ng/@16.0577873,108.220816,17z/data=!3m1!4b1!4m6!3m5!1s0x31421900439c58d9:0xd403142dc8b1439c!8m2!3d16.0577873!4d108.220816!16s%2Fg%2F11vm8vlrp8" target="_blank" rel="noopener">Bánh Tráng Thịt Heo Đại Lộc</a><p>103 Trưng Nữ Vương，海洲區，營業到 21:00，4.7 星（原 Quán Trần 已歇業）</p></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/B%C3%81NH+TR%C3%81NG+TH%E1%BB%8AT+HEO+%C4%90%E1%BA%A0I+L%E1%BB%98C+-+QU%C3%81N+N%C3%80NG+TH%C6%A0+3+-+103+Tr%C6%B0ng+N%E1%BB%AF+V%C6%B0%C6%A1ng/@16.0577873,108.220816,17z/data=!3m1!4b1!4m6!3m5!1s0x31421900439c58d9:0xd403142dc8b1439c!8m2!3d16.0577873!4d108.220816!16s%2Fg%2F11vm8vlrp8" target="_blank" rel="noopener">Bánh Tráng Thịt Heo Đại Lộc</a><p>103 Trưng Nữ Vương，海洲區，營業到 21:00，4.7 星（原 Quán Trần 已歇業）</p>
+        <ul class="dishes">
+          <li><span>脆皮豬肉捲</span><b>75,000₫</b><i>Crispy Pork Roll</i><em data-vnd="75000">約 NT$95</em></li>
+          <li><span>田雞廣南麵</span><em>價格未查證</em><i lang="vi">Mì Quảng ếch</i></li>
+        </ul>
+        <p class="src">2025/4 評論價，可能已經調漲</p>
+        </div>
       </li>
       <li>
         <h3>魚板米線</h3>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/H%E1%BB%9Dn+Fishcake+Noodle+Soup/@16.0741012,108.221255,17z/data=!3m1!4b1!4m6!3m5!1s0x31421830bf37a769:0x8f1eba28598104ed!8m2!3d16.0741012!4d108.221255!16s%2Fg%2F11r8_gz51" target="_blank" rel="noopener">Bún chả cá Bà Hờn</a><p>113/3 Nguyễn Chí Thanh，海洲區，適合當早餐</p></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/H%E1%BB%9Dn+Fishcake+Noodle+Soup/@16.0741012,108.221255,17z/data=!3m1!4b1!4m6!3m5!1s0x31421830bf37a769:0x8f1eba28598104ed!8m2!3d16.0741012!4d108.221255!16s%2Fg%2F11r8_gz51" target="_blank" rel="noopener">Bún chả cá Bà Hờn</a><p>113/3 Nguyễn Chí Thanh，海洲區，適合當早餐</p>
+        <ul class="dishes">
+          <li><span>綜合米線</span><b>45,000₫</b><i lang="vi">Bún đặc biệt</i><em data-vnd="45000">約 NT$57</em></li>
+          <li><span>魚板米線大碗</span><b>35,000₫</b><i lang="vi">Bún chả cá lớn</i><em data-vnd="35000">約 NT$45</em></li>
+          <li><span>魚板米線小碗</span><b>30,000₫</b><i lang="vi">Bún chả cá nhỏ</i><em data-vnd="30000">約 NT$38</em></li>
+          <li><span>馬鮫魚米線</span><b>55,000₫</b><i lang="vi">Bún cá thu</i><em data-vnd="55000">約 NT$70</em></li>
+        </ul>
+        <p class="src">網站整理的店內菜單，日期不明</p>
+        </div>
       </li>
       <li>
         <h3>海鮮</h3>
         <p>第一天先不吃，怕吃壞肚子，排後面幾天。記得先挑活海鮮、確認秤重計價。</p>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/M%E1%BB%99c+qu%C3%A1n+Seafood+%C4%90%C3%A0+N%E1%BA%B5ng/@16.0640343,108.2389829,17z/data=!3m1!4b1!4m6!3m5!1s0x314217721a8aafc7:0x1c948e37d3931fef!8m2!3d16.0640292!4d108.2415578!16s%2Fg%2F11h64qj0wn" target="_blank" rel="noopener">Mộc Quán Seafood</a><p>26 Tô Hiến Thành，安海區，10:30–22:30，離住宿近，IG 上很紅。1/1 晚餐排這家</p></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Be+Man+Restaurant/@16.0820695,108.2473865,17z/data=!3m1!4b1!4m6!3m5!1s0x3142177e2337b745:0x1489c230ee739854!8m2!3d16.0820695!4d108.2473865!16s%2Fg%2F12ltdh_4z" target="_blank" rel="noopener">Hải Sản Bé Mặn</a><p>Lô 8 Võ Nguyên Giáp，美溪海灘邊，09:00–24:00，離住宿最近。米其林必比登推薦，招牌薑蔥蒸魷魚</p></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Nam+Danh+Seafood/@16.1022967,108.2533986,17z/data=!3m1!4b1!4m6!3m5!1s0x314217e3980e8991:0xe10070aa2c0a3e13!8m2!3d16.1022967!4d108.2533986!16s%2Fg%2F11dfjyg4kt" target="_blank" rel="noopener">Hải Sản Năm Đảnh</a><p>139/59/38 Trần Quang Khải，山茶區，10:00–22:00。在地人愛的平價選擇，一人約 60,000–100,000 VND</p></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/M%E1%BB%99c+qu%C3%A1n+Seafood+%C4%90%C3%A0+N%E1%BA%B5ng/@16.0640343,108.2389829,17z/data=!3m1!4b1!4m6!3m5!1s0x314217721a8aafc7:0x1c948e37d3931fef!8m2!3d16.0640292!4d108.2415578!16s%2Fg%2F11h64qj0wn" target="_blank" rel="noopener">Mộc Quán Seafood</a><p>26 Tô Hiến Thành，安海區，10:30–22:30，離住宿近，IG 上很紅。1/1 晚餐排這家</p>
+        <ul class="dishes">
+          <li><span>青龍蝦，每 100g</span><b>185,000₫</b><i lang="vi">Tôm hùm xanh</i><em data-vnd="185000">約 NT$235</em></li>
+          <li><span>草蝦，每 100g</span><b>69,000₫</b><i lang="vi">Tôm sú</i><em data-vnd="69000">約 NT$88</em></li>
+          <li><span>蔥油烤扇貝</span><b>99,000₫</b><i lang="vi">Sò điệp nướng mỡ hành</i><em data-vnd="99000">約 NT$126</em></li>
+          <li><span>竹蟶炒空心菜</span><b>109,000₫</b><i lang="vi">Ốc móng tay xào rau muống</i><em data-vnd="109000">約 NT$139</em></li>
+        </ul>
+        <p class="src">官網菜單，已含稅。青龍蝦是 350–690g 的價格，草蝦 300g 起點</p>
+        </div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Be+Man+Restaurant/@16.0820695,108.2473865,17z/data=!3m1!4b1!4m6!3m5!1s0x3142177e2337b745:0x1489c230ee739854!8m2!3d16.0820695!4d108.2473865!16s%2Fg%2F12ltdh_4z" target="_blank" rel="noopener">Hải Sản Bé Mặn</a><p>Lô 8 Võ Nguyên Giáp，美溪海灘邊，09:00–24:00，從住宿往北約 3.2 公里。米其林指南入選，招牌薑蔥蒸魷魚</p>
+        <ul class="dishes">
+          <li class="one"><span>薑蔥蒸魷魚</span><em>價格未查證</em></li>
+          <li><span>香茅蒸蛤蜊</span><em>價格未查證</em><i lang="vi">Nghêu hấp sả</i></li>
+        </ul>
+        <p class="src">查不到單品價目，活海鮮秤重計價。一人約 200,000–350,000₫（<span data-vnd="200000-350000">約 NT$254–445</span>），2026/8 資料</p>
+        </div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Nam+Danh+Seafood/@16.1022967,108.2533986,17z/data=!3m1!4b1!4m6!3m5!1s0x314217e3980e8991:0xe10070aa2c0a3e13!8m2!3d16.1022967!4d108.2533986!16s%2Fg%2F11dfjyg4kt" target="_blank" rel="noopener">Hải Sản Năm Đảnh</a><p>139/59/38 Trần Quang Khải，山茶區，10:00–22:00。在地人愛的平價選擇，一道菜約 60,000–100,000 VND</p>
+        <ul class="dishes">
+          <li><span>起司烤生蠔</span><b>90,000₫</b><i lang="vi">Hàu nướng phô mai</i><em data-vnd="90000">約 NT$115</em></li>
+          <li><span>烤蝦</span><b>90,000₫</b><i lang="vi">Tôm nướng</i><em data-vnd="90000">約 NT$115</em></li>
+          <li><span>羅望子炒蟹</span><b>100,000₫</b><i lang="vi">Ghẹ rang me</i><em data-vnd="100000">約 NT$127</em></li>
+          <li><span>海鮮炒飯</span><b>90,000₫</b><i lang="vi">Cơm chiên hải sản</i><em data-vnd="90000">約 NT$115</em></li>
+        </ul>
+        <p class="src">網站整理的店內菜單，烤生蠔和烤蝦有 2026/8 評論佐證</p>
+        </div>
       </li>
       <li>
         <div class="row-head"><h3>會安法國麵包</h3><span class="pill">1/2 順路吃</span></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Madam+Khanh+-+The+Banh+Mi+Queen/@15.8805973,108.3279338,17z/data=!3m1!4b1!4m6!3m5!1s0x31420e7943de2173:0x4296bf40af5321a7!8m2!3d15.8805973!4d108.3279338!16s%2Fg%2F11b69hc1gc" target="_blank" rel="noopener">Madam Khanh</a></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/B%C3%A1nh+M%C3%AC+Ph%C6%B0%E1%BB%A3ng/@15.878499,108.3320488,17z/data=!3m1!4b1!4m6!3m5!1s0x31420dd587dbb975:0xd214dd792e0869d7!8m2!3d15.878499!4d108.3320488!16s%2Fg%2F12lkls2cp" target="_blank" rel="noopener">Bánh Mì Phượng</a></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Madam+Khanh+-+The+Banh+Mi+Queen/@15.8805973,108.3279338,17z/data=!3m1!4b1!4m6!3m5!1s0x31420e7943de2173:0x4296bf40af5321a7!8m2!3d15.8805973!4d108.3279338!16s%2Fg%2F11b69hc1gc" target="_blank" rel="noopener">Madam Khanh</a>
+        <ul class="dishes">
+          <li><span>綜合</span><b>40,000₫</b><i lang="vi">Bánh mì thập cẩm</i><em data-vnd="40000">約 NT$51</em></li>
+          <li><span>烤肉</span><b>40,000₫</b><i>BBQ</i><em data-vnd="40000">約 NT$51</em></li>
+          <li><span>煎蛋</span><b>30,000₫</b><i lang="vi">Trứng chiên</i><em data-vnd="30000">約 NT$38</em></li>
+        </ul>
+        <p class="src">網站整理的 2026 菜單</p>
+        </div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/B%C3%A1nh+M%C3%AC+Ph%C6%B0%E1%BB%A3ng/@15.878499,108.3320488,17z/data=!3m1!4b1!4m6!3m5!1s0x31420dd587dbb975:0xd214dd792e0869d7!8m2!3d15.878499!4d108.3320488!16s%2Fg%2F12lkls2cp" target="_blank" rel="noopener">Bánh Mì Phượng</a>
+        <ul class="dishes">
+          <li><span>綜合</span><b>40,000₫</b><i lang="vi">Bánh mì thập cẩm</i><em data-vnd="40000">約 NT$51</em></li>
+          <li><span>烤肉加肝醬</span><b>40,000₫</b><i lang="vi">Thịt nướng, pate</i><em data-vnd="40000">約 NT$51</em></li>
+          <li><span>牛肉起司</span><b>45,000₫</b><i lang="vi">Bò, phô mai</i><em data-vnd="45000">約 NT$57</em></li>
+        </ul>
+        <p class="src">網站整理的 2026 菜單</p>
+        </div>
       </li>
       <li>
         <div class="row-head"><h3>披薩（雨天備案）</h3><span class="pill">後面幾天</span></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Pizza+4P's+Indochina+Da+Nang/@16.0700193,108.2249075,17z/data=!3m1!4b1!4m6!3m5!1s0x3142193cf50bef09:0x6f1b1de8e432c22e!8m2!3d16.0700193!4d108.2249075!16s%2Fg%2F11j3vtbdz8" target="_blank" rel="noopener">Pizza 4P's Indochina</a><p>74 Bạch Đằng，海洲區，平日 11:00–22:00、假日 10:00–22:00。吃膩越南菜換口味，室內舒服</p></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Pizza+4P's+Hoang+Van+Thu/@16.0627429,108.2227982,17z/data=!3m1!4b1!4m6!3m5!1s0x314219ccdf0f40a9:0xd24d1244e66dad46!8m2!3d16.0627429!4d108.2227982!16s%2Fg%2F11c2pmpqmg" target="_blank" rel="noopener">Pizza 4P's Hoàng Văn Thụ</a><p>8 Hoàng Văn Thụ，海洲區，平日 11:00–23:00、假日 10:00–23:00</p></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Pizza+4P's+Indochina+Da+Nang/@16.0700193,108.2249075,17z/data=!3m1!4b1!4m6!3m5!1s0x3142193cf50bef09:0x6f1b1de8e432c22e!8m2!3d16.0700193!4d108.2249075!16s%2Fg%2F11j3vtbdz8" target="_blank" rel="noopener">Pizza 4P's Indochina</a><p>74 Bạch Đằng，海洲區，平日 11:00–22:00、假日 10:00–22:00。吃膩越南菜換口味，室內舒服</p>
+        <ul class="dishes">
+          <li><span>布拉塔起司生火腿披薩</span><b>298,000₫</b><i>Burrata Parma Ham</i><em data-vnd="298000">約 NT$379</em></li>
+          <li><span>四種起司披薩</span><b>248,000₫</b><i>4 Cheese</i><em data-vnd="248000">約 NT$316</em></li>
+          <li><span>蟹肉番茄奶油義大利麵</span><b>258,000₫</b><i>Crab Tomato Cream Spaghetti</i><em data-vnd="258000">約 NT$328</em></li>
+        </ul>
+        <p class="src">官網越南菜單，還要另加稅（VAT）</p>
+        </div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Pizza+4P's+Hoang+Van+Thu/@16.0627429,108.2227982,17z/data=!3m1!4b1!4m6!3m5!1s0x314219ccdf0f40a9:0xd24d1244e66dad46!8m2!3d16.0627429!4d108.2227982!16s%2Fg%2F11c2pmpqmg" target="_blank" rel="noopener">Pizza 4P's Hoàng Văn Thụ</a><p>8 Hoàng Văn Thụ，海洲區，平日 11:00–23:00、假日 10:00–23:00</p>
+        <p class="src">官網同一份菜單，品項和價格同上</p>
+        </div>
       </li>
     </ul>
+    <p class="aside">₫ 是越南盾（VND），台幣依本頁匯率換算。價格 2026/12/29 查證，以現場為準。</p>
   </div>
 </section>
 
@@ -492,14 +586,41 @@
     <ul class="rows">
       <li>
         <h3>正常按摩</h3>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Herbal+Spa+-+Da+Nang+Branch+1/@16.0465582,108.2460048,17z/data=!3m1!4b1!4m6!3m5!1s0x314217b2c25f6f59:0xf22df634d9c9af87!8m2!3d16.0465582!4d108.2460048!16s%2Fg%2F11w3thnxhp" target="_blank" rel="noopener">Herbal Spa</a><p>99-101 Phan Tứ，五行山區，09:00–22:30，離住宿近。IG 推「峴港最佳按摩」，熱石＋踩背</p></div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/NGUY%C3%8AN+SPA/@16.0896056,108.2384447,17z/data=!3m1!4b1!4m6!3m5!1s0x314217b03e6f8391:0xa8fca70fe047cc35!8m2!3d16.0896056!4d108.2384447!16s%2Fg%2F11z65r8ct3" target="_blank" rel="noopener">Nguyen Spa</a><p>51 Lê Phụ Trần，山茶區，08:00–20:00。2 小時約 110 萬 VND，竹子建築有名</p></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Herbal+Spa+-+Da+Nang+Branch+1/@16.0465582,108.2460048,17z/data=!3m1!4b1!4m6!3m5!1s0x314217b2c25f6f59:0xf22df634d9c9af87!8m2!3d16.0465582!4d108.2460048!16s%2Fg%2F11w3thnxhp" target="_blank" rel="noopener">Herbal Spa</a><p>99-101 Phan Tứ，五行山區，09:00–22:30，離住宿近。IG 推「峴港最佳按摩」，熱石＋踩背</p>
+        <p class="plan">草本精油按摩 <i lang="en">Herbal Aroma Journey</i></p>
+        <ul class="dishes">
+          <li class="one"><span>60 分鐘</span><b>630,000₫</b><em data-vnd="630000">約 NT$802</em></li>
+          <li class="one"><span>90 分鐘</span><b>860,000₫</b><em data-vnd="860000">約 NT$1,094</em></li>
+          <li class="one"><span>120 分鐘</span><b>1,150,000₫</b><em data-vnd="1150000">約 NT$1,463</em></li>
+        </ul>
+        <p class="plan">草藥球熱敷精油按摩 <i lang="en">Herbal Fusion Oil Journey</i></p>
+        <ul class="dishes">
+          <li class="one"><span>90 分鐘</span><b>950,000₫</b><em data-vnd="950000">約 NT$1,209</em></li>
+          <li class="one"><span>120 分鐘</span><b>1,250,000₫</b><em data-vnd="1250000">約 NT$1,590</em></li>
+        </ul>
+        <p class="src">官網 2026 價目表，各分店同價，不強制給小費</p>
+        </div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/NGUY%C3%8AN+SPA/@16.0896056,108.2384447,17z/data=!3m1!4b1!4m6!3m5!1s0x314217b03e6f8391:0xa8fca70fe047cc35!8m2!3d16.0896056!4d108.2384447!16s%2Fg%2F11z65r8ct3" target="_blank" rel="noopener">Nguyen Spa</a><p>51 Lê Phụ Trần，山茶區，08:00–20:00。2 小時約 110 萬 VND，竹子建築有名</p>
+        <ul class="dishes">
+          <li class="one"><span>60／90／120 分鐘按摩</span><em>價格未查證</em></li>
+        </ul>
+        <p class="src">找不到公開價目，上面的 2 小時價格也待確認</p>
+        </div>
       </li>
       <li>
         <h3>越式洗頭・做臉</h3>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Nh%E1%BB%B1a+Pro+%E2%80%93+Barber+Shop+Da+Nang/@16.0489686,108.2460205,17z/data=!3m1!4b1!4m6!3m5!1s0x314217a110dd51a1:0xd1f3fc940f751a28!8m2!3d16.0489686!4d108.2460205!16s%2Fg%2F11np9f0jpz" target="_blank" rel="noopener">Nhựa Pro Barber Shop</a><p>187 Lê Quang Đạo，五行山區，08:30–20:00（週一 09:30 開），離住宿近。男士洗頭＋做臉一條龍</p></div>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Nh%E1%BB%B1a+Pro+%E2%80%93+Barber+Shop+Da+Nang/@16.0489686,108.2460205,17z/data=!3m1!4b1!4m6!3m5!1s0x314217a110dd51a1:0xd1f3fc940f751a28!8m2!3d16.0489686!4d108.2460205!16s%2Fg%2F11np9f0jpz" target="_blank" rel="noopener">Nhựa Pro Barber Shop</a><p>187 Lê Quang Đạo，五行山區，08:30–20:00（週一 09:30 開），離住宿近。男士洗頭＋做臉一條龍</p>
+        <ul class="dishes">
+          <li><span>養生洗頭，40 分鐘</span><b>250,000₫</b><i lang="vi">Gội đầu dưỡng sinh</i><em data-vnd="250000">約 NT$318</em></li>
+          <li><span>Vietnamese Experience，60 分鐘</span><b>390,000₫</b><i>剪髮、養生洗頭、臉部保養、按摩</i><em data-vnd="390000">約 NT$496</em></li>
+          <li><span>Premium，90 分鐘</span><b>490,000₫</b><i>上面全部，加修臉</i><em data-vnd="490000">約 NT$623</em></li>
+          <li><span>Full，120 分鐘</span><b>790,000₫</b><i>剪髮、修臉、養生洗頭、高級面膜、掏耳、按摩</i><em data-vnd="790000">約 NT$1,005</em></li>
+        </ul>
+        <p class="src">官網價目表</p>
+        </div>
       </li>
     </ul>
+    <p class="aside">₫ 是越南盾（VND），台幣依本頁匯率換算。價格 2026/12/29 查證，以現場為準。</p>
     <p class="aside">後面幾天容易下雨，室內備案。第一晚睿睿跟宏明的按摩是住宿附近的 빨간그네 다낭。</p>
   </div>
 </section>
@@ -696,6 +817,9 @@
   function renderFx(){
     $('fx-rate').textContent = 'NT$1 ≈ ' + fmt(fxRate) + ' VND';
     [100, 500, 1000, 5000].forEach(function(n){ $('fx-' + n).textContent = '約 ' + fmt(n * fxRate) + ' VND'; });
+    [].forEach.call(document.querySelectorAll('[data-vnd]'), function(e){ /* 品項價格跟著同一個匯率換算 */
+      e.textContent = '約 NT$' + e.getAttribute('data-vnd').split('-').map(function(v){ return fmt(v / fxRate); }).join('–');
+    });
     $('fx-output').textContent = '約 ' + fmt((parseFloat($('fx-input').value) || 0) * fxRate) + ' VND';
   }
   $('fx-input').addEventListener('input', renderFx);
