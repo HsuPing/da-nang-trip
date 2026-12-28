@@ -106,7 +106,8 @@
   #map-canvas .pin{display:grid;place-items:center;border-radius:50%} /* 外層 44px 是點擊區，裡面的圓才是看得到的標記 */
   .pin-dot{display:grid;place-items:center;flex:none;width:30px;height:30px;border:2px solid #fff;border-radius:50%;
     color:#fff;font:700 16px/1 var(--num);box-shadow:0 1px 4px rgba(20,41,58,.45)}
-  .pin-dot.open{border:3px solid #5F6871;background:#fff;color:#3F4950} /* 空心＝還沒排日期，和時間軸的空心圓點同一個意思 */
+  .pin-dot.open{width:26px;height:26px;border:2.5px solid #5F6871;background:#fff;color:#3F4950;font-size:14px} /* 空心＝還沒排日期，和時間軸的空心圓點同一個意思 */
+  .pin-dot.sq{border-radius:7px} /* 圓＝美食，方＝按摩洗頭 */
   .pin-home{width:36px;height:36px;background:#0F3D5E}
   .pin-home svg{width:21px;height:21px;fill:#FFA64D}
   .map-go{position:absolute;z-index:1000;inset:10px 8px 26px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
@@ -125,7 +126,7 @@
   .map-key[hidden]{display:none}
   .map-key button{flex:1 0 18%;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 4px;border:1px solid var(--border);border-radius:999px;
     background:var(--surface);color:var(--text);font:600 16px/1 var(--font);font-variant-numeric:tabular-nums;cursor:pointer}
-  .map-key .later{flex-basis:100%}
+  .map-key .later{flex-basis:40%}
   @media (min-width:640px){.map-key button,.map-key .later{flex-basis:0}}
   .map-key button[aria-pressed=true]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text);background:var(--sea-soft)}
   @media (max-width:359px){
@@ -137,6 +138,7 @@
   }
   .day-dot{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
   .day-dot.open{border:3px solid #5F6871;background:#fff}
+  .day-dot.sq{border-radius:4px}
   .map-note{margin:10px 0 12px;color:var(--muted);text-wrap:pretty}
   .card.map-list{padding-top:4px;padding-bottom:4px}
   .map-list summary{min-height:44px;padding:9px 0;font-weight:700;cursor:pointer}
@@ -312,7 +314,7 @@
     <div class="map-go" id="map-go"></div>
     <p class="map-hint" id="map-hint" aria-hidden="true">用兩指移動地圖</p>
   </div>
-  <div class="map-key" id="map-key" role="group" aria-label="只看某一天的地點"></div>
+  <div class="map-key" id="map-key" role="group" aria-label="只看某一天或某一類的地點"></div>
   <p class="map-note" id="map-note" aria-live="polite"></p>
   <details class="card map-list" id="map-list"><summary>地點清單</summary></details>
 </section>
@@ -777,17 +779,20 @@
     var day = days.filter(function(d){ return d.short === t[0]; })[0];
     if (day) all('a.place', li).forEach(function(a){ visit(a, day, t[1] || ''); });
   });
-  /* 其餘還沒排日期的店自成一組，用空心灰圈；之後排進某天就會自動換成那天的顏色 */
-  var later = {full: '還沒排日期', short: '還沒排日期', spots: []};
-  all('.rows > li').forEach(function(li){
-    all('.shop a.place', li).forEach(function(a){
-      var s = read(a);
-      if (!s || byId[s.id]) return;
-      visit(a, later, '');
-      byId[s.id].alt = li.querySelector('h3').textContent;
+  /* 其餘還沒排日期的店是備選，依所在區塊分類，用空心標記；之後排進某天就會自動換成那天的顏色 */
+  [['food', '備選美食', 'open'], ['nightlife', '備選夜生活', 'open'], ['spa', '備選按摩洗頭', 'open sq']].forEach(function(g){
+    var group = {full: g[1] + '，還沒排日期', short: g[1], open: g[2], spots: []};
+    all('#' + g[0] + ' .rows > li').forEach(function(li){
+      all('.shop', li).forEach(function(shop){
+        var a = shop.querySelector('a.place'), s = read(a), area = shop.textContent.match(/，([^，。]+區)，/);
+        if (!s || byId[s.id]) return;
+        visit(a, group, '');
+        byId[s.id].alt = li.querySelector('h3').textContent;
+        byId[s.id].area = area && area[1];
+      });
     });
+    if (group.spots.length) days.push(group);
   });
-  if (later.spots.length) days.push(later);
   all('.shop a.place').forEach(function(a){
     var s = read(a), p = s && byId[s.id];
     if (p && p.name.indexOf(s.name) < 0 && s.name.indexOf(p.name) < 0) p.alt = s.name;
@@ -805,24 +810,31 @@
     return '往' + ['北','東北','東','東南','南','西南','西','西北'][Math.round(angle(a, b) / 45) % 8] + ' ' + (d < 10 ? d.toFixed(1) : Math.round(d)) + ' 公里';
   }
 
-  /* 離住宿 5 公里外的地點另成一區，不讓市區被拉遠；彼此 10 公里內的算同一區 */
+  /* 離住宿 4 公里外的地點另成一區，不讓市區被拉遠；彼此 10 公里內的算同一區 */
   var zones = [{name: '市區', at: home.ll, spots: []}];
   places.forEach(function(p){
-    var z = km(home.ll, p.ll) < 5 ? zones[0] : zones.slice(1).filter(function(z){ return km(z.at, p.ll) < 10; })[0];
+    var z = km(home.ll, p.ll) < 4 ? zones[0] : zones.slice(1).filter(function(z){ return km(z.at, p.ll) < 10; })[0];
     if (!z) zones.push(z = {name: p.name, at: p.ll, spots: []});
     z.spots.push(p); p.zone = z;
+  });
+  zones.slice(1).forEach(function(z){ /* 都在同一個行政區就用區名，例如山茶區 */
+    var area = z.spots[0].area;
+    if (area && z.spots.length > 1 && z.spots.every(function(p){ return p.area === area; })) {
+      z.name = area;
+      z.at = [0, 1].map(function(i){ return z.spots.reduce(function(sum, p){ return sum + p.ll[i]; }, 0) / z.spots.length; });
+    }
   });
 
   function dot(p){
     var d = el('span', 'pin-dot' + (p === home ? ' pin-home' : ''), p === home ? null : p.no);
     if (p === home) { d.innerHTML = STAR; return d; }
-    if (p.visits[0].day === later) { d.className += ' open'; return d; }
+    if (p.visits[0].day.open) { d.className += ' ' + p.visits[0].day.open; return d; }
     var n = p.visits.length, stops = p.visits.map(function(v, i){ return v.day.color + ' ' + i * 100 / n + '% ' + (i + 1) * 100 / n + '%'; });
     d.style.backgroundColor = p.visits[0].day.color;
     if (n > 1) d.style.backgroundImage = 'linear-gradient(90deg,' + stops.join(',') + ')';
     return d;
   }
-  function dayDot(day){ var i = el('i', 'day-dot' + (day === later ? ' open' : '')); if (day.color) i.style.background = day.color; return i; }
+  function dayDot(day){ var i = el('i', 'day-dot ' + (day.open || '')); if (day.color) i.style.background = day.color; return i; }
   function link(p, text){
     var a = el('a', 'place', text);
     a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
@@ -856,8 +868,8 @@
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function on(p){ return p === home || !picked || picked.spots.indexOf(p) >= 0; }
   function note(){
-    if (!picked) return '★ 是住宿，雙色標記是兩天都會去的地點，公里數是直線距離。點日期只看那天，再點一次看全部。' + (touch ? '地圖用兩指移動。' : '');
-    if (picked === later) return '只顯示還沒排日期的 ' + later.spots.length + ' 個地點。再點一次看全部。';
+    if (!picked) return '★ 是住宿，雙色是兩天都會去，空心是還沒排日期的備選。點圖例只看那一類，再點一次看全部。公里數是直線距離。' + (touch ? '地圖用兩指移動。' : '');
+    if (picked.open) return '只顯示' + picked.short + '，' + picked.spots.length + ' 個地點，都還沒排日期。再點一次看全部。';
     var seen = []; /* 照當天先後排列各區 */
     picked.spots.forEach(function(p){ if (seen.indexOf(p.zone) < 0) seen.push(p.zone); });
     return '只顯示 ' + picked.full + '：' + seen.map(function(z){ return z.name + ' ' + z.spots.filter(on).length + ' 個地點'; }).join('，') + '。再點一次看全部。';
@@ -865,7 +877,7 @@
   days.forEach(function(day){
     var b = el('button');
     b.type = 'button'; b.setAttribute('aria-pressed', 'false');
-    if (day === later) b.className = 'later';
+    if (day.open) b.className = 'later';
     b.appendChild(dayDot(day)); b.appendChild(document.createTextNode(day.short));
     b.addEventListener('click', function(){
       if (!map) return;
@@ -883,8 +895,8 @@
   /* 移到某一區，並在地圖邊緣指出其他區在哪個方向 */
   function go(z){
     zone = z;
-    var whole = picked === later; /* 沒排日期的只有幾家，一次全部看到 */
-    var pts = (whole ? later : z).spots.filter(on).map(function(p){ return p.ll; });
+    var whole = picked && picked.open; /* 備選只有幾家，一次全部看到 */
+    var pts = (whole ? picked : z).spots.filter(on).map(function(p){ return p.ll; });
     if (z === zones[0]) pts.push(home.ll);
     var box = $('map-go'); box.textContent = '';
     zones.forEach(function(t){
@@ -929,12 +941,13 @@
   function spread(){
     var pts = [home].concat(places).filter(on).map(function(p){
       var o = map.latLngToLayerPoint(p.ll);
-      return {p: p, x: o.x, y: o.y, ox: o.x, oy: o.y};
+      return {p: p, x: o.x, y: o.y, ox: o.x, oy: o.y, r: p === home ? 18 : p.visits[0].day.open ? 13 : 15};
     });
-    for (var round = 0, moved = true; moved && round < 200; round++) {
+    for (var round = 0, moved = true; round < 150 || moved && round < 400; round++) {
       moved = false;
+      if (round < 150) pts.forEach(function(q){ q.x += (q.ox - q.x) * .06; q.y += (q.oy - q.y) * .06; }); /* 邊推邊拉回原位，不要跑遠 */
       for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) {
-        var a = pts[i], b = pts[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy), gap = (a.p === home ? 39 : 36) - d;
+        var a = pts[i], b = pts[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy), gap = a.r + b.r + 6 - d;
         if (gap < .5) continue;
         if (d < .01) { dx = Math.cos(j); dy = Math.sin(j); d = 1; }
         var k = a.p === home ? 1 : .5; /* 住宿不動，推開旁邊的 */
