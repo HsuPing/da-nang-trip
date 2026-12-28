@@ -9,6 +9,9 @@
 <meta name="theme-color" content="#FAF8F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1C29" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3D5E'/%3E%3Cpath d='M4 22c3 0 4-11 9-11s5 11 9 11 4-7 6-7' fill='none' stroke='%23FFA64D' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="preload" as="style" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+<link rel="preload" as="script" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin>
 <style>
   /* 配色取自龍橋夜景：深海藍的夜空與江面、暖橘的龍身，底色是米白沙灘 */
   :root{
@@ -51,7 +54,7 @@
   .nav ul{display:flex;max-width:760px;margin:0 auto;padding:0 8px;overflow-x:auto;scrollbar-width:none}
   .nav ul::-webkit-scrollbar{display:none}
   .nav li{flex:1 0 auto}
-  .nav a{display:flex;align-items:center;justify-content:center;min-width:60px;height:var(--nav-h);padding:0 12px;
+  .nav a{display:flex;align-items:center;justify-content:center;min-width:56px;height:var(--nav-h);padding:0 12px;
     color:var(--muted);text-decoration:none;font-weight:600;box-shadow:inset 0 0 0 transparent}
   .nav a:active{background:var(--sea-soft)}
   .nav a[aria-current]{color:var(--text);box-shadow:inset 0 -3px 0 var(--accent)}
@@ -94,6 +97,53 @@
   @supports (content:"x" / "y"){.place::before{content:"📍" / ""}}
   .tl .place{display:inline-block;margin-block:-14px;word-break:keep-all} /* 地名整個換行，不從中間斷開 */
   .place:active{opacity:.6}
+
+  /* 地圖總覽。四個日期色任兩色在色盲模擬下都分得開，白字對比皆大於 4.5 */
+  .map-box{position:relative;isolation:isolate;height:60vh;min-height:300px;border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;background:var(--sea-soft);box-shadow:var(--shadow)}
+  #map-canvas{height:100%;background:var(--sea-soft);font:16px/1.5 var(--font)}
+  .map-wait{padding:20px;text-align:center;color:var(--muted)}
+  #map-canvas .pin{display:grid;place-items:center;border-radius:50%} /* 外層 44px 是點擊區，裡面的圓才是看得到的標記 */
+  .pin-dot{display:grid;place-items:center;flex:none;width:30px;height:30px;border:2px solid #fff;border-radius:50%;
+    color:#fff;font:700 16px/1 var(--num);box-shadow:0 1px 4px rgba(20,41,58,.45)}
+  .pin-home{width:36px;height:36px;background:#0F3D5E}
+  .pin-home svg{width:21px;height:21px;fill:#FFA64D}
+  .map-go{position:absolute;z-index:1000;left:8px;right:8px;bottom:26px;display:flex;justify-content:space-between;pointer-events:none}
+  .map-go button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 10px;border:0;border-radius:14px;background:#0F3D5E;color:#fff;
+    font:700 16px/1.3 var(--font);text-align:left;box-shadow:0 2px 8px rgba(20,41,58,.35);cursor:pointer;pointer-events:auto}
+  .map-go .east{flex-direction:row-reverse;margin-left:auto;padding:6px 10px 6px 14px}
+  .map-go button:active,.map-key button:active{transform:scale(.97)}
+  .map-go small{display:block;font-weight:400;font-size:14px;color:#BFD3E0}
+  .map-go svg{flex:none;width:22px;height:22px;fill:none;stroke:#FFA64D;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .map-hint{position:absolute;z-index:1001;left:50%;top:44%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:999px;background:rgba(11,28,41,.86);
+    color:#fff;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+  .map-hint.show{opacity:1}
+  .map-key{display:flex;gap:8px;margin-top:12px}
+  .map-key[hidden]{display:none}
+  .map-key button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 4px;border:1px solid var(--border);border-radius:999px;
+    background:var(--surface);color:var(--text);font:600 16px/1 var(--font);font-variant-numeric:tabular-nums;cursor:pointer}
+  .map-key button[aria-pressed=true]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text);background:var(--sea-soft)}
+  .day-dot{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+  .map-note{margin:10px 0 12px;color:var(--muted);text-wrap:pretty}
+  .card.map-list{padding-top:4px;padding-bottom:4px}
+  .map-list summary{min-height:44px;padding:9px 0;font-weight:700;cursor:pointer}
+  .map-list h3{display:flex;align-items:center;gap:9px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .map-list li{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:12px;padding:8px 0}
+  .map-list .pin-dot{justify-self:center}
+  .map-list p{color:var(--muted)}
+  #map-canvas .leaflet-tile{width:257px!important;height:257px!important;mix-blend-mode:normal} /* 蓋掉圖磚接縫的白線 */
+  #map-canvas .leaflet-bar{display:flex;flex-direction:row-reverse;border:0;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px rgba(20,41,58,.4)}
+  #map-canvas .leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:24px;background:var(--surface);color:var(--text);border:0}
+  #map-canvas .leaflet-bar a+a{border-right:1px solid var(--border)}
+  #map-canvas .leaflet-popup-content-wrapper,#map-canvas .leaflet-popup-tip{background:var(--surface);color:var(--text)}
+  #map-canvas .leaflet-popup-content-wrapper{border-radius:14px}
+  #map-canvas .leaflet-popup-content{margin:14px 16px 6px;font:16px/1.5 var(--font)}
+  #map-canvas .leaflet-popup-content p{margin:4px 0 0}
+  #map-canvas .leaflet-popup-content .day-dot{margin-right:5px;vertical-align:-1px}
+  #map-canvas .leaflet-popup-content strong{display:block;padding-right:30px;font-size:17px}
+  #map-canvas .leaflet-popup-content .place{display:inline-block;color:var(--accent)}
+  #map-canvas .leaflet-popup-close-button{width:44px;height:44px;font:24px/44px var(--font);color:var(--muted)}
+  #map-canvas .leaflet-control-attribution{font-size:11px}
 
   /* 每日行程 */
   .day-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -185,6 +235,7 @@
 
 <nav class="nav" aria-label="快速導覽">
   <ul>
+    <li><a href="#map">地圖</a></li>
     <li><a href="#days">行程</a></li>
     <li><a href="#food">美食</a></li>
     <li><a href="#stay">住宿</a></li>
@@ -240,6 +291,18 @@
 </header>
 
 <main>
+
+<section id="map" data-nav="map">
+  <h2>地圖</h2>
+  <div class="map-box" id="map-box">
+    <div id="map-canvas" role="region" aria-label="行程地點地圖"><p class="map-wait">往下滑，載入地圖</p></div>
+    <div class="map-go" id="map-go"></div>
+    <p class="map-hint" id="map-hint" aria-hidden="true">用兩指移動地圖</p>
+  </div>
+  <div class="map-key" id="map-key" role="group" aria-label="只看某一天的地點"></div>
+  <p class="map-note" id="map-note" aria-live="polite"></p>
+  <details class="card map-list" id="map-list"><summary>地點清單</summary></details>
+</section>
 
 <section id="days" data-nav="days">
   <h2>行程</h2>
@@ -637,6 +700,284 @@
   }).catch(function(){
     for (var i = 0; i < rows.length; i++) rows[i].children[3].textContent = i ? '帶輕便雨具' : '預報載入失敗，連上網路後重新整理。12 月底白天約 24–28°C，偶有陣雨，帶輕便雨具';
   });
+})();
+</script>
+
+<script>
+/* 地圖總覽：獨立一段，出錯不影響頁面其他功能。
+   地點全部從行程裡的 Google Maps 連結讀出來，改行程時地圖會自己跟著變。 */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var all = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var COLORS = ['#B5470B', '#2563C9', '#0F7B52', '#9C2A8C'];
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>';
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* 座標取 !3d…!4d…（店家位置）；網址裡 @ 後面的是畫面中心，有些會差到 280 公尺 */
+  function read(a){
+    var url = a.getAttribute('href'), pos = url.match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/), id = url.match(/!1s([^!]+)/);
+    return pos && {id: id ? id[1] : pos[0], ll: [+pos[1], +pos[2]], name: a.textContent.trim(), url: url, visits: []};
+  }
+  var home = read(document.querySelector('#stay h3 a.place')), days = [], places = [], byId = {};
+  function visit(a, day, when){
+    var p = read(a);
+    if (!p || p.id === home.id) return;
+    if (!byId[p.id]) places.push(byId[p.id] = p);
+    p = byId[p.id];
+    var same = p.visits.filter(function(v){ return v.day === day; })[0];
+    if (!same) { p.visits.push({day: day, when: when}); day.spots.push(p); } else if (!same.when) same.when = when;
+  }
+  all('.day').forEach(function(card){
+    var full = card.querySelector('.pill').textContent, day = {full: full, short: full.split('（')[0], spots: []};
+    all('h3 a.place, .tl a.place', card).forEach(function(a){
+      var li = a.closest('li');
+      visit(a, day, li ? li.querySelector('b').textContent : '');
+    });
+    if (day.spots.length) { day.color = COLORS[days.length % COLORS.length]; days.push(day); }
+  });
+  /* 美食、夜生活裡標了日期的店也算那天的地點，例如「1/2 順路吃」 */
+  all('.rows > li').forEach(function(li){
+    var tag = li.querySelector('.row-head .pill'), t = tag ? tag.textContent.split(' ') : [];
+    var day = days.filter(function(d){ return d.short === t[0]; })[0];
+    if (day) all('a.place', li).forEach(function(a){ visit(a, day, t[1] || ''); });
+  });
+  all('.shop a.place').forEach(function(a){
+    var s = read(a), p = s && byId[s.id];
+    if (p && p.name.indexOf(s.name) < 0 && s.name.indexOf(p.name) < 0) p.alt = s.name;
+  });
+  places.sort(function(a, b){ return days.indexOf(a.visits[0].day) - days.indexOf(b.visits[0].day); });
+  places.forEach(function(p, i){ p.no = i + 1; });
+
+  /* 離住宿的直線距離與方向 */
+  var RAD = Math.PI / 180;
+  function vec(a, b){ return [(b[1] - a[1]) * 111.32 * Math.cos((a[0] + b[0]) / 2 * RAD), (b[0] - a[0]) * 110.6]; }
+  function km(a, b){ var v = vec(a, b); return Math.sqrt(v[0] * v[0] + v[1] * v[1]); }
+  function angle(a, b){ var v = vec(a, b); return (Math.atan2(v[0], v[1]) / RAD + 360) % 360; }
+  function toward(a, b){
+    var d = km(a, b);
+    return '往' + ['北','東北','東','東南','南','西南','西','西北'][Math.round(angle(a, b) / 45) % 8] + ' ' + (d < 10 ? d.toFixed(1) : Math.round(d)) + ' 公里';
+  }
+
+  /* 離住宿 10 公里外的地點各自成一區，不讓市區被拉遠 */
+  var zones = [{name: '市區', at: home.ll, spots: []}];
+  places.forEach(function(p){
+    var z = km(home.ll, p.ll) < 10 ? zones[0] : zones.slice(1).filter(function(z){ return km(z.at, p.ll) < 10; })[0];
+    if (!z) zones.push(z = {name: p.name, at: p.ll, spots: []});
+    z.spots.push(p); p.zone = z;
+  });
+
+  function dot(p){
+    var d = el('span', 'pin-dot' + (p === home ? ' pin-home' : ''), p === home ? null : p.no);
+    if (p === home) { d.innerHTML = STAR; return d; }
+    var n = p.visits.length, stops = p.visits.map(function(v, i){ return v.day.color + ' ' + i * 100 / n + '% ' + (i + 1) * 100 / n + '%'; });
+    d.style.backgroundColor = p.visits[0].day.color;
+    if (n > 1) d.style.backgroundImage = 'linear-gradient(90deg,' + stops.join(',') + ')';
+    return d;
+  }
+  function dayDot(day){ var i = el('i', 'day-dot'); i.style.background = day.color; return i; }
+  function link(p, text){
+    var a = el('a', 'place', text);
+    a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+  var allDays = all('.day .pill').map(function(e){ return e.textContent; }), stay = '住宿，' + allDays[0] + '到 ' + allDays[allDays.length - 1];
+
+  /* 地點清單：平常收合，地圖載不出來時就靠它 */
+  function row(p, info){
+    var li = el('li'), box = el('div');
+    box.appendChild(link(p, p.name));
+    box.appendChild(el('p', '', info));
+    li.appendChild(dot(p)); li.appendChild(box);
+    return li;
+  }
+  var list = $('map-list'), first = el('ul');
+  first.appendChild(row(home, stay));
+  list.appendChild(first);
+  days.forEach(function(day){
+    var h = el('h3'), ul = el('ul');
+    h.appendChild(dayDot(day)); h.appendChild(document.createTextNode(day.full));
+    day.spots.forEach(function(p){
+      var v = p.visits.filter(function(v){ return v.day === day; })[0];
+      ul.appendChild(row(p, (p.alt ? p.alt + '，' : '') + (v.when ? v.when + '，' : '') + '從住宿' + toward(home.ll, p.ll)));
+    });
+    list.appendChild(h); list.appendChild(ul);
+  });
+
+  /* 圖例 */
+  var picked = null, zone = zones[0], map, lines, fitZoom, touch = matchMedia('(pointer:coarse)').matches;
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function on(p){ return p === home || !picked || picked.spots.indexOf(p) >= 0; }
+  function note(){
+    if (!picked) return '★ 是住宿，雙色標記是兩天都會去的地點，公里數是直線距離。點日期只看那天，再點一次看全部。' + (touch ? '地圖用兩指移動。' : '');
+    var seen = []; /* 照當天先後排列各區 */
+    picked.spots.forEach(function(p){ if (seen.indexOf(p.zone) < 0) seen.push(p.zone); });
+    return '只顯示 ' + picked.full + '：' + seen.map(function(z){ return z.name + ' ' + z.spots.filter(on).length + ' 個地點'; }).join('，') + '。再點一次看全部。';
+  }
+  days.forEach(function(day){
+    var b = el('button');
+    b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.appendChild(dayDot(day)); b.appendChild(document.createTextNode(day.short));
+    b.addEventListener('click', function(){
+      if (!map) return;
+      picked = picked === day ? null : day;
+      all('button', $('map-key')).forEach(function(x){ x.setAttribute('aria-pressed', String(x === b && !!picked)); });
+      $('map-note').textContent = note();
+      map.closePopup();
+      places.forEach(function(p){ if (on(p)) p.marker.addTo(map); else p.marker.remove(); });
+      go(picked ? picked.spots[0].zone : zones[0]); /* 先看那天第一站所在的區 */
+    });
+    $('map-key').appendChild(b);
+  });
+  $('map-note').textContent = note();
+
+  /* 移到某一區，並在地圖邊緣指出其他區在哪個方向 */
+  function go(z){
+    zone = z;
+    var pts = z.spots.filter(on).map(function(p){ return p.ll; });
+    if (z === zones[0]) pts.push(home.ll);
+    var box = $('map-go'); box.textContent = '';
+    zones.forEach(function(t){
+      if (t === z || (z !== zones[0] && t !== zones[0]) || (t !== zones[0] && !t.spots.some(on))) return;
+      var deg = angle(z.at, t.at), b = el('button', deg < 180 ? 'east' : ''), label = el('span', '', t.name);
+      b.type = 'button';
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(' + Math.round(deg) + 'deg)"><path d="M12 21V4M5 11l7-7 7 7"/></svg>';
+      label.appendChild(el('small', '', toward(z.at, t.at)));
+      b.appendChild(label);
+      b.addEventListener('click', function(){ map.closePopup(); go(t); });
+      box.appendChild(b);
+    });
+    var view = frame(pts, 26, 88);
+    if (blocked(view, pts)) view = frame(pts, 68, 108); /* 會被按鈕蓋到就上下多留一點 */
+    fitZoom = view.zoom;
+    map.setView(view.center, view.zoom, {animate: !still});
+    spread();
+  }
+  function frame(pts, top, bottom){
+    var b = L.latLngBounds(pts), z = Math.min(16, map.getBoundsZoom(b, false, L.point(52, top + bottom)));
+    var mid = map.project(b.getSouthWest(), z).add(map.project(b.getNorthEast(), z)).divideBy(2).add([0, (bottom - top) / 2]);
+    return {zoom: z, center: map.unproject(mid, z), corner: mid.subtract(map.getSize().divideBy(2))};
+  }
+  function blocked(view, pts){
+    var o = $('map-canvas').getBoundingClientRect();
+    return all('#map-go button, .leaflet-control-zoom').some(function(e){
+      var r = e.getBoundingClientRect(), m = 26;
+      return pts.some(function(ll){
+        var p = map.project(ll, view.zoom).subtract(view.corner), x = p.x + o.left, y = p.y + o.top;
+        return x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m;
+      });
+    });
+  }
+
+  /* 標記太近就互相推開，再畫一條線指回真正的位置；放大後會自動回到原位 */
+  function spread(){
+    var pts = [home].concat(places).filter(on).map(function(p){
+      var o = map.latLngToLayerPoint(p.ll);
+      return {p: p, x: o.x, y: o.y, ox: o.x, oy: o.y};
+    });
+    for (var round = 0, moved = true; moved && round < 200; round++) {
+      moved = false;
+      for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) {
+        var a = pts[i], b = pts[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy), gap = (a.p === home ? 39 : 36) - d;
+        if (gap < .5) continue;
+        if (d < .01) { dx = Math.cos(j); dy = Math.sin(j); d = 1; }
+        var k = a.p === home ? 1 : .5; /* 住宿不動，推開旁邊的 */
+        a.x -= dx / d * gap * (1 - k); a.y -= dy / d * gap * (1 - k);
+        b.x += dx / d * gap * k; b.y += dy / d * gap * k;
+        moved = true;
+      }
+    }
+    lines.clearLayers();
+    pts.forEach(function(q){
+      var at = map.layerPointToLatLng([q.x, q.y]);
+      q.p.marker.setLatLng(at);
+      if (Math.abs(q.x - q.ox) + Math.abs(q.y - q.oy) < 15) return; /* 真正的位置還在圓點底下，不用畫線 */
+      L.polyline([q.p.ll, at], {color: '#14293A', weight: 2, interactive: false}).addTo(lines);
+      L.circleMarker(q.p.ll, {radius: 4, color: '#fff', weight: 1.5, fillColor: '#14293A', fillOpacity: 1, interactive: false}).addTo(lines);
+    });
+  }
+
+  function popup(p){
+    var box = el('div');
+    box.appendChild(el('strong', '', p.name));
+    if (p.alt) box.appendChild(el('p', '', p.alt));
+    if (p === home) box.appendChild(el('p', '', stay));
+    p.visits.forEach(function(v){
+      var line = el('p');
+      line.appendChild(dayDot(v.day));
+      line.appendChild(document.createTextNode(v.day.full + v.when));
+      box.appendChild(line);
+    });
+    if (p !== home) box.appendChild(el('p', 'muted', '從住宿' + toward(home.ll, p.ll) + '（直線）'));
+    box.appendChild(link(p, '開啟 Google Maps'));
+    return box;
+  }
+
+  function init(){
+    clearTimeout(timer);
+    try {
+      $('map-canvas').textContent = '';
+      $('map-box').hidden = $('map-key').hidden = false;
+      /* 手機單指留給捲動頁面，不讓地圖卡住往下滑 */
+      map = L.map('map-canvas', {center: [16.06, 108.23], zoom: 13, minZoom: 9, zoomSnap: .25, zoomDelta: 1, dragging: !touch, scrollWheelZoom: false,
+        zoomControl: false, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still});
+      L.control.zoom({position: 'topright', zoomInTitle: '放大', zoomOutTitle: '縮小'}).addTo(map);
+      map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+      lines = L.layerGroup().addTo(map);
+      [home].concat(places).forEach(function(p){
+        p.marker = L.marker(p.ll, {icon: L.divIcon({className: 'pin', html: dot(p), iconSize: [44, 44], popupAnchor: [0, -14]}), zIndexOffset: p === home ? 1000 : 0});
+        p.marker.on('add', function(){ p.marker.getElement().setAttribute('aria-label', p === home ? p.name + '，住宿' : p.no + ' ' + p.name + '，' + p.visits.map(function(v){ return v.day.short; }).join('、')); });
+        p.marker.bindPopup(function(){ return popup(p); }, {minWidth: 200, maxWidth: 270, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 84]}).addTo(map);
+      });
+      map.on('zoomend', spread);
+      map.on('resize', function(){ go(zone); });
+      /* 開 popup 時地圖會讓位，關掉後移回原本的範圍；自己縮放過就不動 */
+      map.on('popupclose', function(){
+        setTimeout(function(){ if (map.getZoom() === fitZoom && ![home].concat(places).some(function(p){ return p.marker.isPopupOpen(); })) go(zone); }, 0);
+      });
+      go(zones[0]);
+    } catch (e) { fail(); throw e; }
+  }
+
+  function fail(){
+    failed = true;
+    $('map-box').hidden = $('map-key').hidden = true;
+    $('map-note').textContent = '地圖載入失敗，連上網路後重新整理。先看下面的地點清單，點店名會開 Google Maps。';
+    list.open = true;
+  }
+
+  /* 地圖大半在首屏下方：開始滑動、或已經看得到將近一半，才載入 Leaflet 和圖磚，省流量也不拖慢首屏。
+     載不到或太久沒回應就改用清單 */
+  var timer, waiting = 2, failed = false;
+  function load(){
+    ['scroll', 'pointerdown', 'pointermove'].forEach(function(t){ removeEventListener(t, near); });
+    document.querySelector('.map-wait').textContent = '地圖載入中';
+    var css = el('link'), js = el('script'), base = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.';
+    css.rel = 'stylesheet'; css.href = base + 'css'; css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+    js.src = base + 'js'; js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+    [css, js].forEach(function(e){
+      e.crossOrigin = 'anonymous'; e.onerror = fail;
+      e.onload = function(){ if (--waiting) return; if (failed) { list.open = false; $('map-note').textContent = note(); } init(); };
+      document.head.appendChild(e);
+    });
+    timer = setTimeout(fail, 12000);
+  }
+  function near(e){
+    var r = $('map-box').getBoundingClientRect();
+    if (r.bottom > -300 && r.top + (e ? -300 : r.height * .45) < innerHeight) load();
+  }
+  ['scroll', 'pointerdown', 'pointermove'].forEach(function(t){ addEventListener(t, near, {passive: true}); });
+  near();
+
+  var hint = $('map-hint'), start, hintTimer;
+  $('map-canvas').addEventListener('touchstart', function(e){ start = e.touches[0]; }, {passive: true});
+  $('map-canvas').addEventListener('touchmove', function(e){
+    if (!map || e.touches.length > 1 || Math.abs(e.touches[0].clientX - start.clientX) < 12 ||
+      Math.abs(e.touches[0].clientX - start.clientX) < Math.abs(e.touches[0].clientY - start.clientY)) return;
+    hint.classList.add('show'); clearTimeout(hintTimer);
+    hintTimer = setTimeout(function(){ hint.classList.remove('show'); }, 1400);
+  }, {passive: true});
 })();
 </script>
 </body>
