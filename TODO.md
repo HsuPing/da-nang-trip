@@ -35,13 +35,13 @@
 - [x] 新增 Mộc Quán 海鮮、SKY36、New Golden Pine 夜生活、抵達日換錢 Hiệu Vàng Tâm Thịnh Lợi Mai（宏明哥，2026-12-28）
 - [x] 新增 Pizza 4P's、Herbal Spa、Nguyen Spa、Nhựa Pro 清單（宏明哥，2026-12-29）
 
-- [ ] 新增越式洗頭（女生服務）與 BUBBLE WASH，修正 Nhựa Pro 分類：Nhựa Pro 是理髮店（barber），不是越式洗頭，頁面分類/描述請更正（保留，寧可多寫）。新增以下越式洗頭養生店到按摩/洗頭區並標地圖 marker，座標從連結取，價格查證不到寫「價格未查證」：
+- [x] 新增越式洗頭（女生服務）與 BUBBLE WASH，修正 Nhựa Pro 分類：Nhựa Pro 是理髮店（barber），不是越式洗頭，頁面分類/描述請更正（保留，寧可多寫）。新增以下越式洗頭養生店到按摩/洗頭區並標地圖 marker，座標從連結取，價格查證不到寫「價格未查證」：
   - LaLien Spa：Lô 21 An Thượng 34，09:00–01:30，4.9 分（863 則），洗頭養生＋全身按摩，女性業主。https://www.google.com/maps/place/LaLien+Spa+-G%E1%BB%99i+D%C6%B0%E1%BB%A1ng+Sinh-Massage+body/data=!4m7!3m6!1s0x314217e4ad681411:0x73db6fc723a6356d!8m2!3d16.0501298!4d108.2465922!16s%2Fg%2F11y4lt7y65
   - Yến Nhi Beauty：31 An Thượng 21，12:00–23:00，4.9 分（105 則），老闆娘親自洗頭＋肩頸按摩。https://www.google.com/maps/place/Ti%E1%BB%87m+G%E1%BB%99i+%C4%90%E1%BA%A7u+%C4%90%C3%AAm+%C4%90%C3%A0+N%E1%BA%B5ng+-+Y%E1%BA%BFn+Nhi+Beauty/data=!4m7!3m6!1s0x3142175983db0a81:0xc0ae7ebe7d44a17c!8m2!3d16.0524985!4d108.2394283!16s%2Fg%2F11z5_p7854
   - Maha Spa：26 Nguyễn Văn Thoại，09:00–22:30，4.9 分（2,394 則），14 步驟洗頭，約 ₫100–200K。https://www.google.com/maps/place/Maha+Spa+-+Massage,+Facial,+Shampoo/data=!4m7!3m6!1s0x3142174c67ecb6f9:0xabb6f3b4dc1bd351!8m2!3d16.0538296!4d108.2386671!16s%2Fg%2F11ltnt040w
   - Nị Spa：35/31 Đình Nghệ，5.0 分（93 則），洗頭＋頸肩按摩。https://www.google.com/maps/place/N%E1%BB%8B+Spa+-+Seventh+Heaven+%C4%90%C3%A0+n%E1%BA%B5ng+-+G%E1%BB%99i+%C4%91%E1%BA%A7u+d%C6%B0%E1%BB%A1ng+sinh+%28+c%C6%A1+s%E1%BB%9F+2%29/data=!4m7!3m6!1s0x3142171121ff966b:0xc38cb3a66d3493d7!8m2!3d16.0664019!4d108.2435368!16s%2Fg%2F11zctz728l
   - BUBBLE WASH（韓式搓澡理容，女生服務，阿平指定）：26-28 Phạm Văn Đồng，09:00–22:30，4.8 分（1,022 則），搓澡去角質＋掏耳＋修甲，120 分鐘套餐舊評論約 810k VND（現價未查證）。官網 https://bubbledanang.com/page-3 ，地圖 https://www.google.com/maps/place/%EB%95%8C%EB%B0%80%EC%9D%B4+%EC%84%B8%EC%8B%A0+%EC%9D%B4%EB%B0%9C%EC%86%8C+BUBBLE+WASH+%28%EB%8B%A4%EB%82%AD+%EB%B2%84%EB%B8%94+%EC%9B%8C%EC%8B%9C%29/data=!4m7!3m6!1s0x31421946d31fbda7:0x7bdeca317bd2fbc8!8m2!3d16.0704796!4d108.237674!16s%2Fg%2F11kqjkkl5v
 
-- [ ] 新增 Vincom Plaza / WinMart 採買點：FB 峴港社團建議不用去韓市場，Vincom 大賣場便宜很多。請加進頁面購物區並標地圖 marker，座標從連結取；12/30 下午換錢在 Trần Phú，韓市場順路逛逛即可，伴手禮採買改 Vincom（1/1 雨天備案）：
+- [x] 新增 Vincom Plaza / WinMart 採買點：FB 峴港社團建議不用去韓市場，Vincom 大賣場便宜很多。請加進頁面購物區並標地圖 marker，座標從連結取；12/30 下午換錢在 Trần Phú，韓市場順路逛逛即可，伴手禮採買改 Vincom（1/1 雨天備案）：
   - Vincom Plaza Da Nang：910A Ngô Quyền，10:00–22:00（週末 09:30 開），4.2 分。https://www.google.com/maps/place/Vincom+Plaza+Da+Nang/@16.0714014,108.2299673,17z/data=!3m1!4b1!4m6!3m5!1s0x3142182e92da4189:0x6c81c812834b1bdb!8m2!3d16.0714014!4d108.2299673!16s%2Fg%2F11bv2p83yt
   - WinMart 超市（Vincom 2 樓，明碼標價）：08:00–22:00，4.1 分。https://www.google.com/maps/place/Winmart/@16.0714872,108.230528,17z/data=!3m1!4b1!4m6!3m5!1s0x314219e75e1f9a2d:0x2233ffa5b67e8561!8m2!3d16.0714872!4d108.230528!16s%2Fg%2F11svq_dddq
