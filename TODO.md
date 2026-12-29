@@ -45,3 +45,8 @@
 - [x] 新增 Vincom Plaza / WinMart 採買點：FB 峴港社團建議不用去韓市場，Vincom 大賣場便宜很多。請加進頁面購物區並標地圖 marker，座標從連結取；12/30 下午換錢在 Trần Phú，韓市場順路逛逛即可，伴手禮採買改 Vincom（1/1 雨天備案）：
   - Vincom Plaza Da Nang：910A Ngô Quyền，10:00–22:00（週末 09:30 開），4.2 分。https://www.google.com/maps/place/Vincom+Plaza+Da+Nang/@16.0714014,108.2299673,17z/data=!3m1!4b1!4m6!3m5!1s0x3142182e92da4189:0x6c81c812834b1bdb!8m2!3d16.0714014!4d108.2299673!16s%2Fg%2F11bv2p83yt
   - WinMart 超市（Vincom 2 樓，明碼標價）：08:00–22:00，4.1 分。https://www.google.com/maps/place/Winmart/@16.0714872,108.230528,17z/data=!3m1!4b1!4m6!3m5!1s0x314219e75e1f9a2d:0x2233ffa5b67e8561!8m2!3d16.0714872!4d108.230528!16s%2Fg%2F11svq_dddq
+
+- [ ] 新增 IG 推薦三家（阿平 2026-12-30 指定，順路優先、寧可多寫）：加進頁面美食區並標地圖 marker，座標從 Google Maps 查證取，不要猜；補熱門品項和價格，查不到寫「價格未查證」：
+  - Bếp Cuốn Đà Nẵng（米其林入選，住宿同一條街步行可達）：31-33 Trần Bạch Đằng，10:30–21:00，招牌綜合拼盤（炸雲吞＋炸春捲）、蒜香奶油蝦、越式煎餅。
+  - Cộng Cà Phê（椰子咖啡）：An Thượng 6 分店（1 An Thượng 6, Hoàng Kế Viêm，07:00–23:00，離住宿近）＋ Bạch Đằng 河邊分店（96-98 Bạch Đằng，07:00–23:30，下午市區順路），椰子咖啡約 59k–69k VND。
+  - Bún Bò Bà Rơi（必比登順化牛肉粉）：5 Phan Thành Tài，價格便宜，中文菜單；營業時間請查證。
