@@ -129,7 +129,7 @@
   .map-key button{flex:1 0 18%;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 4px;border:1px solid var(--border);border-radius:999px;
     background:var(--surface);color:var(--text);font:600 16px/1 var(--font);font-variant-numeric:tabular-nums;cursor:pointer}
   .map-key .later{flex-basis:40%}
-  @media (min-width:640px){.map-key button,.map-key .later{flex-basis:0}}
+  @media (min-width:640px){.map-key button,.map-key .later{flex-basis:auto;padding:0 14px;white-space:nowrap}}
   .map-key button[aria-pressed=true]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text);background:var(--sea-soft)}
   @media (max-width:359px){
     .map-go button{min-height:44px;gap:6px;font-size:14px;white-space:nowrap}
