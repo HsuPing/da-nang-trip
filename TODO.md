@@ -4,9 +4,9 @@
 
 ## 待辦
 
-- [ ] 修正 Nguyen Spa 連錯店：頁面寫「竹子建築有名、2 小時約 110 萬」，但連結過去的店只有 6 則評論，內容是洗頭、價格優惠，看起來是社區小店。IG 原文那家是 Nguon Spa（81 Hoàng Kế Viêm，竹子造型大門），不是 Nguyen Spa。請把頁面和地圖 marker 的 Nguyen Spa 換成 Nguon Spa，補正確地址、營業時間、熱門方案和價格（查證，查不到寫「價格未查證」），正確連結（宏明哥已查證，2026-12-29）：https://www.google.com/maps/place/Nguon+Spa+Da+Nang+-+Ngu%E1%BB%93n+Ho%C3%A0ng+K%E1%BA%BF+Vi%C3%AAm/@16.0489739,108.2415206,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219f0f5d947c9:0x4a4e64ac0562cb20!8m2!3d16.0489688!4d108.2440955!16s%2Fg%2F11nxt7hql2 （81 Hoàng Kế Viêm，五行山區，09:00–00:00，5.0 分 9,974 則評論，離住宿近）。
+- [x] 修正 Nguyen Spa 連錯店：頁面寫「竹子建築有名、2 小時約 110 萬」，但連結過去的店只有 6 則評論，內容是洗頭、價格優惠，看起來是社區小店。IG 原文那家是 Nguon Spa（81 Hoàng Kế Viêm，竹子造型大門），不是 Nguyen Spa。請把頁面和地圖 marker 的 Nguyen Spa 換成 Nguon Spa，補正確地址、營業時間、熱門方案和價格（查證，查不到寫「價格未查證」），正確連結（宏明哥已查證，2026-12-29）：https://www.google.com/maps/place/Nguon+Spa+Da+Nang+-+Ngu%E1%BB%93n+Ho%C3%A0ng+K%E1%BA%BF+Vi%C3%AAm/@16.0489739,108.2415206,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219f0f5d947c9:0x4a4e64ac0562cb20!8m2!3d16.0489688!4d108.2440955!16s%2Fg%2F11nxt7hql2 （81 Hoàng Kế Viêm，五行山區，09:00–00:00，5.0 分 9,974 則評論，離住宿近）。
 
-- [ ] 鞋店上地圖：LOBO Sneaker、Sneaker Center、Foot Locker 已加進頁面「鞋店」區（宏明哥，2026-12-29），請加地圖 marker，歸購物類或新分類，座標從頁面連結取，popup 格式一致。
+- [x] 鞋店上地圖：LOBO Sneaker、Sneaker Center、Foot Locker 已加進頁面「鞋店」區（宏明哥，2026-12-29），請加地圖 marker，歸購物類或新分類，座標從頁面連結取，popup 格式一致。
 
 - [x] 新地點上地圖：Pizza 4P's 兩間分店歸美食類，Herbal Spa、Nguyen Spa、Nhựa Pro Barber Shop 歸按摩/洗頭類。座標從頁面現有 Google Maps 連結取，不要猜。popup 格式跟現有一致（名稱、分類、店家連結）。圖例加分類或併入現有分類，要看得懂。做完附手機版截圖確認 marker 沒擠在一起。
 

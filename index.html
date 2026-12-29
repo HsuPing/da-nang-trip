@@ -107,7 +107,9 @@
   .pin-dot{display:grid;place-items:center;flex:none;width:30px;height:30px;border:2px solid #fff;border-radius:50%;
     color:#fff;font:700 16px/1 var(--num);box-shadow:0 1px 4px rgba(20,41,58,.45)}
   .pin-dot.open{width:26px;height:26px;border:2.5px solid #5F6871;background:#fff;color:#3F4950;font-size:14px} /* 空心＝還沒排日期，和時間軸的空心圓點同一個意思 */
-  .pin-dot.sq{border-radius:7px} /* 圓＝美食，方＝按摩洗頭 */
+  .pin-dot.sq{border-radius:7px} /* 圓＝美食，方＝按摩洗頭，菱形＝鞋店 */
+  .pin-dot.open.dia,.day-dot.open.dia{border:0;border-radius:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M17 2 32 17 17 32 2 17Z' fill='%23fff' stroke='%235F6871' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+  .pin-dot.open.dia{width:36px;height:36px}
   .pin-home{width:36px;height:36px;background:#0F3D5E}
   .pin-home svg{width:21px;height:21px;fill:#FFA64D}
   .map-go{position:absolute;z-index:1000;inset:10px 8px 26px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
@@ -139,6 +141,7 @@
   .day-dot{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
   .day-dot.open{border:3px solid #5F6871;background:#fff}
   .day-dot.sq{border-radius:4px}
+  .day-dot.dia{width:18px;height:18px}
   .map-note{margin:10px 0 12px;color:var(--muted);text-wrap:pretty}
   .card.map-list{padding-top:4px;padding-bottom:4px}
   .map-list summary{min-height:44px;padding:9px 0;font-weight:700;cursor:pointer}
@@ -600,11 +603,19 @@
         </ul>
         <p class="src">官網 2026 價目表，各分店同價，不強制給小費</p>
         </div>
-        <div class="shop"><a class="place" href="https://www.google.com/maps/place/NGUY%C3%8AN+SPA/@16.0896056,108.2384447,17z/data=!3m1!4b1!4m6!3m5!1s0x314217b03e6f8391:0xa8fca70fe047cc35!8m2!3d16.0896056!4d108.2384447!16s%2Fg%2F11z65r8ct3" target="_blank" rel="noopener">Nguyen Spa</a><p>51 Lê Phụ Trần，山茶區，08:00–20:00。2 小時約 110 萬 VND，竹子建築有名</p>
+        <div class="shop"><a class="place" href="https://www.google.com/maps/place/Nguon+Spa+Da+Nang+-+Ngu%E1%BB%93n+Ho%C3%A0ng+K%E1%BA%BF+Vi%C3%AAm/@16.0489739,108.2415206,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219f0f5d947c9:0x4a4e64ac0562cb20!8m2!3d16.0489688!4d108.2440955!16s%2Fg%2F11nxt7hql2" target="_blank" rel="noopener">Nguon Spa</a><p>81 Hoàng Kế Viêm，五行山區，09:00–00:00，離住宿近。竹子建築有名，5.0 分（9,974 則）</p>
+        <p class="plan">全身精油按摩 <i lang="en">Full Body Massage</i></p>
         <ul class="dishes">
-          <li class="one"><span>60／90／120 分鐘按摩</span><em>價格未查證</em></li>
+          <li class="one"><span>60 分鐘</span><b>645,000₫</b><em data-vnd="645000">約 NT$821</em></li>
+          <li class="one"><span>90 分鐘</span><b>745,000₫</b><em data-vnd="745000">約 NT$948</em></li>
+          <li class="one"><span>120 分鐘</span><b>845,000₫</b><em data-vnd="845000">約 NT$1,075</em></li>
         </ul>
-        <p class="src">找不到公開價目，上面的 2 小時價格也待確認</p>
+        <p class="plan">其他熱門</p>
+        <ul class="dishes">
+          <li class="one"><span>熱石，90 分鐘</span><b>925,000₫</b><em data-vnd="925000">約 NT$1,177</em></li>
+          <li class="one"><span>洗頭，75 分鐘</span><b>595,000₫</b><em data-vnd="595000">約 NT$757</em></li>
+        </ul>
+        <p class="src">90、120 分鐘和洗頭是 2026 年 Google 評論價；60 分鐘和熱石是 2025/2 部落格抄的價目，可能已經調漲。不收小費。IG 寫的 2 小時約 110 萬 VND 是哪個方案沒查到</p>
         </div>
       </li>
       <li>
@@ -922,7 +933,7 @@
     if (day) all('a.place', li).forEach(function(a){ visit(a, day, t[1] || ''); });
   });
   /* 其餘還沒排日期的店是備選，依所在區塊分類，用空心標記；之後排進某天就會自動換成那天的顏色 */
-  [['food', '備選美食', 'open'], ['nightlife', '備選夜生活', 'open'], ['spa', '備選按摩洗頭', 'open sq']].forEach(function(g){
+  [['food', '備選美食', 'open'], ['nightlife', '備選夜生活', 'open'], ['spa', '備選按摩洗頭', 'open sq'], ['shoes', '鞋店', 'open dia']].forEach(function(g){
     var group = {full: g[1] + '，還沒排日期', short: g[1], open: g[2], spots: []};
     all('#' + g[0] + ' .rows > li').forEach(function(li){
       all('.shop', li).forEach(function(shop){
@@ -952,17 +963,18 @@
     return '往' + ['北','東北','東','東南','南','西南','西','西北'][Math.round(angle(a, b) / 45) % 8] + ' ' + (d < 10 ? d.toFixed(1) : Math.round(d)) + ' 公里';
   }
 
-  /* 離住宿 4 公里外的地點另成一區，不讓市區被拉遠；彼此 10 公里內的算同一區 */
+  /* 離住宿 4 公里外的地點另成一區，不讓市區被拉遠；彼此 10 公里內的算同一區，但行政區不同就分開 */
   var zones = [{name: '市區', at: home.ll, spots: []}];
   places.forEach(function(p){
-    var z = km(home.ll, p.ll) < 4 ? zones[0] : zones.slice(1).filter(function(z){ return km(z.at, p.ll) < 10; })[0];
-    if (!z) zones.push(z = {name: p.name, at: p.ll, spots: []});
+    var z = km(home.ll, p.ll) < 4 ? zones[0] : zones.slice(1).filter(function(z){
+      return km(z.at, p.ll) < 10 && !(p.area && z.area && p.area !== z.area);
+    }).sort(function(a, b){ return km(a.at, p.ll) - km(b.at, p.ll); })[0];
+    if (!z) zones.push(z = {name: p.name, at: p.ll, area: p.area, spots: []});
     z.spots.push(p); p.zone = z;
   });
   zones.slice(1).forEach(function(z){ /* 都在同一個行政區就用區名，例如山茶區 */
-    var area = z.spots[0].area;
-    if (area && z.spots.length > 1 && z.spots.every(function(p){ return p.area === area; })) {
-      z.name = area;
+    if (z.area && z.spots.length > 1 && z.spots.every(function(p){ return !p.area || p.area === z.area; })) {
+      z.name = z.area.trim();
       z.at = [0, 1].map(function(i){ return z.spots.reduce(function(sum, p){ return sum + p.ll[i]; }, 0) / z.spots.length; });
     }
   });
@@ -1042,6 +1054,7 @@
     if (z === zones[0]) pts.push(home.ll);
     var box = $('map-go'); box.textContent = '';
     zones.forEach(function(t){
+      if (t.spots.every(function(p){ return p.visits[0].day.short === '鞋店'; })) return; /* 圖例的「鞋店」就會帶過去，不再多一顆按鈕擠在底部 */
       if (whole || t === z || (z !== zones[0] && t !== zones[0]) || (t !== zones[0] && !t.spots.some(on))) return;
       var deg = angle(z.at, t.at), b = el('button', deg < 45 || deg > 315 ? 'north' : deg < 180 ? 'east' : ''), label = el('span', '', t.name);
       b.type = 'button';
@@ -1083,7 +1096,7 @@
   function spread(){
     var pts = [home].concat(places).filter(on).map(function(p){
       var o = map.latLngToLayerPoint(p.ll);
-      return {p: p, x: o.x, y: o.y, ox: o.x, oy: o.y, r: p === home ? 18 : p.visits[0].day.open ? 13 : 15};
+      return {p: p, x: o.x, y: o.y, ox: o.x, oy: o.y, r: p === home ? 18 : !p.visits[0].day.open ? 15 : p.visits[0].day.short === '鞋店' ? 17 : 13};
     });
     for (var round = 0, moved = true; round < 150 || moved && round < 400; round++) {
       moved = false;
