@@ -4,6 +4,11 @@
 
 ## 待辦
 
+- [ ] 新增「等按摩的海灘酒吧」：12/30 晚上睿睿和宏明去 빨간그네 다낭 按摩，阿平跟小曹在附近等。請把這三家加進頁面（12/30 行程或夜生活區皆可）並標地圖 marker，歸夜生活類，座標從連結取，popup 格式一致：
+  - East West Brewing（精釀啤酒，離按摩店最近）：1A Võ Nguyên Giáp，08:00–00:00，4.6 分。https://www.google.com/maps/place/East+West+Brewing+-+Da+Nang/@16.0675642,108.2434245,17z/data=!3m1!4b1!4m6!3m5!1s0x31421770b44cd3ad:0xcb9b73ddd3d8161!8m2!3d16.0675591!4d108.2459994!16s%2Fg%2F11sdc6n6t_
+  - Esco Beach（沙灘酒吧）：Lô 12 Võ Nguyên Giáp，08:00–00:00，4.6 分。https://www.google.com/maps/place/Esco+Beach,+Bar+Lounge+%26+Restaurant/@16.0659315,108.2434348,17z/data=!3m1!4b1!4m6!3m5!1s0x314217a3b04f5fbb:0x2b366b654ca8ffc4!8m2!3d16.0659264!4d108.2460097!16s%2Fg%2F11ll5sqxhh
+  - Maia Beach Bar（住宿那側）：284 Võ Nguyên Giáp，07:00–01:00，4.7 分。https://www.google.com/maps/place/Maia+Beach+Bar/@16.0517024,108.246048,17z/data=!3m1!4b1!4m6!3m5!1s0x314217d2932b0a43:0x92ab56a56b7cc155!8m2!3d16.0516973!4d108.2486229!16s%2Fg%2F11swv0gwtl
+
 - [x] 修正 Nguyen Spa 連錯店：頁面寫「竹子建築有名、2 小時約 110 萬」，但連結過去的店只有 6 則評論，內容是洗頭、價格優惠，看起來是社區小店。IG 原文那家是 Nguon Spa（81 Hoàng Kế Viêm，竹子造型大門），不是 Nguyen Spa。請把頁面和地圖 marker 的 Nguyen Spa 換成 Nguon Spa，補正確地址、營業時間、熱門方案和價格（查證，查不到寫「價格未查證」），正確連結（宏明哥已查證，2026-12-29）：https://www.google.com/maps/place/Nguon+Spa+Da+Nang+-+Ngu%E1%BB%93n+Ho%C3%A0ng+K%E1%BA%BF+Vi%C3%AAm/@16.0489739,108.2415206,1099m/data=!3m2!1e3!4b1!4m6!3m5!1s0x314219f0f5d947c9:0x4a4e64ac0562cb20!8m2!3d16.0489688!4d108.2440955!16s%2Fg%2F11nxt7hql2 （81 Hoàng Kế Viêm，五行山區，09:00–00:00，5.0 分 9,974 則評論，離住宿近）。
 
 - [x] 鞋店上地圖：LOBO Sneaker、Sneaker Center、Foot Locker 已加進頁面「鞋店」區（宏明哥，2026-12-29），請加地圖 marker，歸購物類或新分類，座標從頁面連結取，popup 格式一致。
