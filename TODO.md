@@ -4,6 +4,12 @@
 
 ## 待辦
 
+- [ ] 鞋店改順路版：頁面現有三家（LOBO、Sneaker Center、Foot Locker）都在機場西邊，行程不順路。原則：所有地點以順路為主（住宿或當天吃飯地點附近）。請把住宿步行範圍這三家加進鞋店區（原有三家保留，寧可多寫不要少寫，順路的排前面並標步行時間），地圖 marker 一起加，座標從連結取：
+  - Eric Shoes：132 Đỗ Bá，步行約 7 分鐘，4.8 分（473 則），08:00–22:00。https://www.google.com/maps/place/Eric+Shoes+-+Gi%C3%A0y+th%E1%BB%83+thao+%C4%90%C3%A0+n%E1%BA%B5ng/data=!4m7!3m6!1s0x31421972dfc7b8ff:0xe73897fc428af3d6!8m2!3d16.0510384!4d108.2433683!16s%2Fg%2F11rv0b4cfr
+  - VN Store Sneaker：106 Nguyễn Văn Thoại，步行約 12 分鐘，4.7 分（180 則），09:00–23:00。https://www.google.com/maps/place/VN+Store+Sneaker/data=!4m7!3m6!1s0x314217ce0391dec9:0x30a6e1430cbce822!8m2!3d16.0546202!4d108.2412513!16s%2Fg%2F11fn1w8m7y
+  - WORLD SHOES：03 Lã Xuân Oai，步行約 5 分鐘，5.0 分（28 則），10:00–22:00。https://www.google.com/maps/place/WORLD+SHOES/data=!4m7!3m6!1s0x314217e3ac888fdf:0xea41126b78528c55!8m2!3d16.0505383!4d108.2478759!16s%2Fg%2F11z_v8n4f3
+  - 註記：12/30 午餐 Mì Quảng 在 An Thượng 區，吃完順路買鞋。
+
 - [ ] 新增「等按摩的海灘酒吧」：12/30 晚上睿睿和宏明去 빨간그네 다낭 按摩，阿平跟小曹在附近等。請把這三家加進頁面（12/30 行程或夜生活區皆可）並標地圖 marker，歸夜生活類，座標從連結取，popup 格式一致：
   - East West Brewing（精釀啤酒，離按摩店最近）：1A Võ Nguyên Giáp，08:00–00:00，4.6 分。https://www.google.com/maps/place/East+West+Brewing+-+Da+Nang/@16.0675642,108.2434245,17z/data=!3m1!4b1!4m6!3m5!1s0x31421770b44cd3ad:0xcb9b73ddd3d8161!8m2!3d16.0675591!4d108.2459994!16s%2Fg%2F11sdc6n6t_
   - Esco Beach（沙灘酒吧）：Lô 12 Võ Nguyên Giáp，08:00–00:00，4.6 分。https://www.google.com/maps/place/Esco+Beach,+Bar+Lounge+%26+Restaurant/@16.0659315,108.2434348,17z/data=!3m1!4b1!4m6!3m5!1s0x314217a3b04f5fbb:0x2b366b654ca8ffc4!8m2!3d16.0659264!4d108.2460097!16s%2Fg%2F11ll5sqxhh
